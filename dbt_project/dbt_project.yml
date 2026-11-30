@@ -1,0 +1,12 @@
+name: databank
+version: "1.0"
+profile: databank
+vars:
+  as_of: "2025-12-31"
+  active_min_txn: 3
+models:
+  databank:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: dim_customer
+    description: "Un client par ligne, avec ses attributs descriptifs. Âge calculé à la date de référence as_of."
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+      - name: branch_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_branch')
+              field: branch_id
+      - name: age
+        tests: [not_null]
+
+  - name: dim_account
+    description: "Un compte par ligne. Les soldes sont ceux de la date de référence (pas d'historique dans les données)."
+    columns:
+      - name: account_id
+        tests: [unique, not_null]
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customer')
+              field: customer_id
+      - name: branch_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_branch')
+              field: branch_id
+      - name: status
+        tests:
+          - accepted_values:
+              values: ['Open', 'Dormant']
+
+  - name: dim_branch
+    description: "Une agence par ligne."
+    columns:
+      - name: branch_id
+        tests: [unique, not_null]

@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: customers
+      - name: accounts
+      - name: transactions
+      - name: loans
+      - name: cards
+      - name: branches
+      - name: channels
+      - name: interactions
+      - name: complaints
+      - name: offers

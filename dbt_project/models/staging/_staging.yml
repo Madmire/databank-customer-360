@@ -1,0 +1,200 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: "Un client par ligne, nettoyé depuis le fichier source."
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+      - name: branch_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_branches')
+              field: branch_id
+      - name: segment
+        tests:
+          - accepted_values:
+              values: ['Mass', 'Affluent', 'Premier', 'Youth']
+      - name: risk_band
+        tests:
+          - accepted_values:
+              values: ['Low', 'Medium', 'High']
+
+  - name: stg_accounts
+    description: "Un compte par ligne, nettoyé depuis le fichier source."
+    columns:
+      - name: account_id
+        tests: [unique, not_null]
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+      - name: branch_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_branches')
+              field: branch_id
+      - name: account_type
+        tests:
+          - accepted_values:
+              values: ['Current', 'Savings', 'Student', 'Premier Current']
+      - name: status
+        tests:
+          - accepted_values:
+              values: ['Open', 'Dormant']
+
+  - name: stg_transactions
+    description: "Une transaction par ligne, nettoyée depuis le fichier source."
+    columns:
+      - name: txn_id
+        tests: [unique, not_null]
+      - name: account_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_accounts')
+              field: account_id
+      - name: channel_id
+        tests:
+          - relationships:
+              to: ref('stg_channels')
+              field: channel_id
+      - name: txn_type
+        tests:
+          - accepted_values:
+              values: ['card_purchase', 'atm_withdrawal', 'transfer_out', 'transfer_in',
+                       'cash_deposit', 'p2p_transfer', 'salary_credit', 'bill_payment',
+                       'mobilemoney_cashout', 'loan_repayment']
+      - name: direction
+        tests:
+          - accepted_values:
+              values: ['IN', 'OUT']
+      - name: amount_xof
+        tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              expression: "> 0"
+
+  - name: stg_loans
+    description: "Un prêt par ligne, nettoyé depuis le fichier source."
+    columns:
+      - name: loan_id
+        tests: [unique, not_null]
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+      - name: repayment_account_id
+        tests:
+          - relationships:
+              to: ref('stg_accounts')
+              field: account_id
+      - name: loan_type
+        tests:
+          - accepted_values:
+              values: ['Personal Loan', 'Asset Finance', 'Salary Advance']
+      - name: principal_xof
+        tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              expression: "> 0"
+
+  - name: stg_cards
+    description: "Une carte par ligne, nettoyée depuis le fichier source."
+    columns:
+      - name: card_id
+        tests: [unique, not_null]
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+      - name: account_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_accounts')
+              field: account_id
+      - name: card_type
+        tests:
+          - accepted_values:
+              values: ['Debit', 'Credit', 'Prepaid']
+
+  - name: stg_branches
+    description: "Une agence par ligne, nettoyée depuis le fichier source."
+    columns:
+      - name: branch_id
+        tests: [unique, not_null]
+      - name: branch_name
+        tests: [not_null]
+      - name: city
+        tests: [not_null]
+
+  - name: stg_channels
+    description: "Un canal par ligne, nettoyé depuis le fichier source."
+    columns:
+      - name: channel_id
+        tests: [unique, not_null]
+      - name: channel_group
+        tests:
+          - accepted_values:
+              values: ['Physical', 'Digital', 'Service', 'Partner', 'Payment']
+
+  - name: stg_interactions
+    description: "Une interaction de service par ligne, nettoyée depuis le fichier source."
+    columns:
+      - name: interaction_id
+        tests: [unique, not_null]
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+      - name: interaction_type
+        tests:
+          - accepted_values:
+              values: ['Complaint follow-up', 'Service request', 'Enquiry', 'Support']
+      - name: sentiment
+        tests:
+          - accepted_values:
+              values: ['Positive', 'Neutral', 'Negative']
+
+  - name: stg_complaints
+    description: "Une plainte escaladée par ligne, nettoyée depuis le fichier source."
+    columns:
+      - name: complaint_id
+        tests: [unique, not_null]
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+      - name: severity
+        tests:
+          - accepted_values:
+              values: ['Low', 'Medium', 'High']
+      - name: status
+        tests:
+          - accepted_values:
+              values: ['Open', 'Closed']
+
+  - name: stg_offers
+    description: "Une offre commerciale par ligne, nettoyée depuis le fichier source."
+    columns:
+      - name: offer_id
+        tests: [unique, not_null]
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
