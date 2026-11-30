@@ -42,3 +42,117 @@ models:
     columns:
       - name: branch_id
         tests: [unique, not_null]
+
+  - name: dim_channel
+    description: "Un canal par ligne, référentiel complété avec SMS (CH08)."
+    columns:
+      - name: channel_id
+        tests: [unique, not_null]
+      - name: channel_group
+        tests:
+          - accepted_values:
+              values: ['Physical', 'Digital', 'Service', 'Partner', 'Payment', 'Messaging']
+
+  - name: dim_date
+    description: "Un jour par ligne, du 2024-01-01 au 2026-12-31."
+    columns:
+      - name: date_day
+        tests: [unique, not_null]
+
+
+  - name: fct_transactions
+    description: "Une transaction par ligne."
+    columns:
+      - name: txn_id
+        tests: [unique, not_null]
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customer')
+              field: customer_id
+      - name: account_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_account')
+              field: account_id
+      - name: channel_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_channel')
+              field: channel_id
+      - name: txn_date
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: date_day
+      - name: direction
+        tests:
+          - accepted_values:
+              values: ['IN', 'OUT']
+
+  - name: fct_interactions
+    description: "Une interaction de service par ligne."
+    columns:
+      - name: interaction_id
+        tests: [unique, not_null]
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customer')
+              field: customer_id
+      - name: channel_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_channel')
+              field: channel_id
+      - name: interaction_date
+        tests:
+          - relationships:
+              to: ref('dim_date')
+              field: date_day
+
+  - name: fct_complaints
+    description: "Une plainte escaladée par ligne."
+    columns:
+      - name: complaint_id
+        tests: [unique, not_null]
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customer')
+              field: customer_id
+      - name: opened_date
+        tests:
+          - relationships:
+              to: ref('dim_date')
+              field: date_day
+
+  - name: fct_offers
+    description: "Une offre commerciale par ligne."
+    columns:
+      - name: offer_id
+        tests: [unique, not_null]
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customer')
+              field: customer_id
+      - name: channel_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_channel')
+              field: channel_id
+      - name: offer_date
+        tests:
+          - relationships:
+              to: ref('dim_date')
+              field: date_day

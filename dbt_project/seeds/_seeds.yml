@@ -1,0 +1,14 @@
+version: 2
+
+seeds:
+  - name: channel_mapping
+    description: "Correspondance entre les libellés de canaux (interactions, offres) et channel_id."
+    columns:
+      - name: channel_name
+        tests: [unique, not_null]
+      - name: channel_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_channel')
+              field: channel_id
