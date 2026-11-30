@@ -4,9 +4,16 @@ profile: databank
 vars:
   as_of: "2025-12-31"
   active_min_txn: 3
+  recent_activity_max_days: 30      # nom plus parlant : sert à is_recently_active
+  activity_drop_ratio: 0.5
+  drop_min_prev_txn: 3
+  digital_engaged_min_txn: 3
+  high_value_percentile: 0.8
 models:
   databank:
     staging:
+      +materialized: view
+    intermediate:
       +materialized: view
     marts:
       +materialized: table

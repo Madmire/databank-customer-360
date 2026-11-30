@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: int_customer_activity
+    description: "Un client par ligne : comptages d'activité sur 90 jours à la date de référence."
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+
+  - name: int_customer_products
+    description: "Un client par ligne : produits détenus à la date de référence."
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+      - name: products_held
+        tests: [not_null]
+
+  - name: int_customer_service
+    description: "Un client par ligne : interactions (90 jours) et plaintes (12 mois, plaintes ouvertes)."
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+
+  - name: int_customer_credit_risk
+    description: "Un client par ligne : retards de paiement sur les prêts."
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+
+  - name: int_customer_offers
+    description: "Un client par ligne : offres reçues, acceptées et valeur potentielle."
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
