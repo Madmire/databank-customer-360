@@ -156,3 +156,20 @@ models:
           - relationships:
               to: ref('dim_date')
               field: date_day
+
+
+  - name: mart_customer_360
+    description: "Un client par ligne : vue Customer 360 avec indicateurs, flags et raisons."
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+      - name: is_active
+        tests: [not_null]
+      - name: is_high_value
+        tests: [not_null]
+      - name: is_at_risk
+        tests: [not_null]
+      - name: next_best_offer
+        tests:
+          - accepted_values:
+              values: ['Personal loan', 'Card', 'Savings product', 'Digital activation']

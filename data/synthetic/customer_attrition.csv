@@ -1,0 +1,14 @@
+customer_id,attrition_date,attrition_reason
+C0068,2026-01-03,Inactivité
+C0081,2026-01-11,Concurrent
+C0136,2026-01-19,Qualité de service
+C0015,2026-01-28,Concurrent
+C0123,2026-01-28,Inactivité
+C0044,2026-02-07,Concurrent
+C0135,2026-02-15,Frais
+C0089,2026-02-21,Concurrent
+C0102,2026-02-22,Inactivité
+C0071,2026-03-05,Concurrent
+C0132,2026-03-11,Inactivité
+C0073,2026-03-27,Concurrent
+C0108,2026-03-28,Concurrent

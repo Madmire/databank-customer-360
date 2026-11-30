@@ -12,3 +12,13 @@ seeds:
           - relationships:
               to: ref('dim_channel')
               field: channel_id
+
+  - name: product_catalog
+    description: "Revenu annuel estimé par type d'offre (hypothèses à remplacer par des données financières)."
+    columns:
+      - name: offer_type
+        tests:
+          - unique
+          - not_null
+          - accepted_values:
+              values: ['Personal loan', 'Card', 'Savings product', 'Digital activation']

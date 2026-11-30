@@ -198,3 +198,31 @@ models:
           - relationships:
               to: ref('stg_customers')
               field: customer_id
+
+
+  - name: stg_digital_sessions
+    description: "Une session digitale par ligne (données synthétiques)."
+    columns:
+      - name: session_id
+        tests: [unique, not_null]
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+      - name: channel_id
+        tests:
+          - accepted_values:
+              values: ['CH03', 'CH04']
+
+  - name: stg_customer_attrition
+    description: "Un client parti par ligne, observé après as_of (données synthétiques)."
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id

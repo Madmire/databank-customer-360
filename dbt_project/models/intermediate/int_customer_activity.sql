@@ -1,5 +1,5 @@
--- Un client par ligne : activité transactionnelle à la date de référence (as_of).
--- Deux fenêtres de 90 jours : la récente (as_of - 89 à as_of) et la précédente (as_of - 179 à as_of - 90).
+-- Un client par ligne : activité transactionnelle et connexions digitales à la date de référence (as_of).
+-- Deux fenêtres de 90 jours pour les transactions : la récente (as_of - 89 à as_of) et la précédente (as_of - 179 à as_of - 90).
 -- Les flags (client actif, baisse d'activité) sont dans le mart, pas ici : on n'agrège que des comptages.
 
 with params as (
@@ -37,6 +37,20 @@ activity as (
     from txn
     group by customer_id
 
+),
+
+sessions as (
+
+    -- connexions app et internet banking (données synthétiques)
+    select
+        s.customer_id,
+        count(*) filter (where s.session_date > p.as_of - 90) as sessions_90d,
+        max(s.session_date)                                    as last_session_date
+    from {{ ref('stg_digital_sessions') }} s
+    cross join params p
+    where s.session_date <= p.as_of
+    group by s.customer_id
+
 )
 
 select
@@ -48,8 +62,11 @@ select
     coalesce(a.mobile_money_txn_90d, 0) as mobile_money_txn_90d,
     a.last_txn_date,
     date_sub('day', a.last_txn_date, p.as_of) as days_since_last_txn,
-    coalesce(a.digital_txn_90d, 0) * 1.0 / nullif(a.txn_90d, 0) as digital_share_90d
+    coalesce(a.digital_txn_90d, 0) * 1.0 / nullif(a.txn_90d, 0) as digital_share_90d,
+    coalesce(se.sessions_90d, 0)        as sessions_90d,
+    se.last_session_date
 
 from {{ ref('dim_customer') }} c
 left join activity a using (customer_id)
+left join sessions se using (customer_id)
 cross join params p

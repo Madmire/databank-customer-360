@@ -14,3 +14,5 @@ sources:
       - name: interactions
       - name: complaints
       - name: offers
+      - name: digital_sessions
+      - name: customer_attrition
