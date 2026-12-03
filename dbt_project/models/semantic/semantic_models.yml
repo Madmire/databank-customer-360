@@ -1,0 +1,112 @@
+semantic_models:
+
+  # --- Clients : une ligne par client à la date de référence
+  - name: customers
+    label: Clients
+    description: "Un client par ligne à la date de référence (mart_customer_360)."
+    model: ref('mart_customer_360')
+    defaults:
+      agg_time_dimension: onboarding_date
+
+    entities:
+      - name: customer
+        type: primary
+        expr: customer_id
+      - name: branch            # clé de jointure vers l'agence
+        type: foreign
+        expr: branch_id
+
+    dimensions:
+      - name: onboarding_date
+        type: time
+        type_params:
+          time_granularity: day
+      - name: segment
+        type: categorical
+      - name: age_band
+        type: categorical
+      - name: city
+        type: categorical
+      - name: occupation
+        type: categorical
+      - name: risk_band
+        type: categorical
+      - name: preferred_channel
+        type: categorical
+      - name: next_best_offer
+        type: categorical
+      - name: is_active
+        type: categorical
+      - name: is_high_value
+        type: categorical
+      - name: is_at_risk
+        type: categorical
+      - name: is_cross_sell_eligible
+        type: categorical
+
+    measures:
+      - name: customers_count
+        description: "Nombre de clients."
+        agg: sum
+        expr: "1"
+      - name: active_customers_count
+        agg: sum
+        expr: "case when is_active then 1 else 0 end"
+      - name: high_value_customers_count
+        agg: sum
+        expr: "case when is_high_value then 1 else 0 end"
+      - name: at_risk_customers_count
+        agg: sum
+        expr: "case when is_at_risk then 1 else 0 end"
+      - name: high_value_at_risk_count
+        agg: sum
+        expr: "case when is_high_value_at_risk then 1 else 0 end"
+      - name: digitally_engaged_count
+        agg: sum
+        expr: "case when is_digitally_engaged then 1 else 0 end"
+      - name: cross_sell_eligible_count
+        agg: sum
+        expr: "case when is_cross_sell_eligible then 1 else 0 end"
+      - name: total_balance
+        agg: sum
+        expr: total_balance_xof
+      - name: products_held_total
+        agg: sum
+        expr: products_held
+      - name: txn_90d_total
+        agg: sum
+        expr: txn_90d
+      - name: digital_txn_90d_total
+        agg: sum
+        expr: digital_txn_90d
+      - name: offers_received_total
+        agg: sum
+        expr: offers_received
+      - name: offers_accepted_total
+        agg: sum
+        expr: offers_accepted
+      - name: open_potential_value_total
+        agg: sum
+        expr: open_potential_value_xof
+      - name: open_complaints_total
+        agg: sum
+        expr: open_complaints
+
+  # --- Agences : permet de regrouper les clients par agence (jointure via l'entité « branch »)
+  - name: branches
+    label: Agences
+    description: "Une agence par ligne."
+    model: ref('dim_branch')
+    entities:
+      - name: branch
+        type: primary
+        expr: branch_id
+    dimensions:
+      - name: branch_name
+        type: categorical
+      - name: branch_type
+        type: categorical
+      - name: city
+        type: categorical
+      - name: district
+        type: categorical

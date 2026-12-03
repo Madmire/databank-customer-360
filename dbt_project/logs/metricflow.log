@@ -1,0 +1,1010 @@
+2026-12-03 00:25:38,871 INFO cli_configuration.py:157 [MainThread] - Set up MF CLI logging
+  root_logger_level: INFO
+  root_logger_handlers:
+    [
+      <StreamHandler <stderr> (CRITICAL)>,
+      <TimedRotatingFileHandler C:\Banking_project\dbt_project\logs\metricflow.log (INFO)>,
+    ]
+  previous_root_logger_level: WARNING
+  previous_root_logger_handlers: (<StreamHandler <stderr> (NOTSET)>,)
+  log_format: %(asctime)s %(levelname)s %(filename)s:%(lineno)d [%(threadName)s] - %(message)s
+2026-12-03 00:25:39,154 INFO adapter_backed_client.py:240 [MainThread] - Running dry run (statement=SELECT * FROM "databank"."main"."mart_customer_360", param_dict={})
+2026-12-03 00:25:39,175 INFO adapter_backed_client.py:288 [MainThread] - Finished running the dry run (runtime=0.02s)
+2026-12-03 00:25:39,175 INFO adapter_backed_client.py:240 [MainThread] - Running dry run (statement=SELECT * FROM "databank"."main"."dim_branch", param_dict={})
+2026-12-03 00:25:39,183 INFO adapter_backed_client.py:288 [MainThread] - Finished running the dry run (runtime=0.01s)
+2026-12-03 00:25:39,298 INFO graph_builder.py:87 [MainThread] - Generated semantic graph. (node_count=57, edge_count=83, duration=0.01 s)
+2026-12-03 00:25:39,318 INFO dataflow_to_sql.py:114 [MainThread] - Using option set for SQL generation:
+  optimization_level: O5
+  option_set:
+    SqlGenerationOptionSet(
+      optimizers=(
+        <metricflow.sql.optimizer.column_pruning.column_pruner.SqlColumnPrunerOptimizer object at 0x000001FE3E0C1010>,
+        <metricflow.sql.optimizer.rewriting_sub_query_reducer.SqlRewritingSubQueryReducer object at 0x000001FE3E792270>,
+        <metricflow.sql.optimizer.table_alias_simplifier.SqlTableAliasSimplifier object at 0x000001FE3E7934D0>,
+      ),
+      allow_cte=True,
+    )
+2026-12-03 00:25:39,326 INFO adapter_backed_client.py:240 [MainThread] - Running dry run
+  statement:
+    -- Read Elements From Semantic Model 'branches'
+    -- Select: ['branch_name', 'branch_type', 'city', 'district']
+    SELECT
+      branch_name
+      , branch_type
+      , city
+      , district
+    FROM "databank"."main"."dim_branch" branches_src_0
+  param_dict: {}
+2026-12-03 00:25:39,333 INFO adapter_backed_client.py:288 [MainThread] - Finished running the dry run (runtime=0.01s)
+2026-12-03 00:25:39,333 INFO dataflow_to_sql.py:114 [MainThread] - Using option set for SQL generation:
+  optimization_level: O5
+  option_set:
+    SqlGenerationOptionSet(
+      optimizers=(
+        <metricflow.sql.optimizer.column_pruning.column_pruner.SqlColumnPrunerOptimizer object at 0x000001FE3E18D090>,
+        <metricflow.sql.optimizer.rewriting_sub_query_reducer.SqlRewritingSubQueryReducer object at 0x000001FE3E18C910>,
+        <metricflow.sql.optimizer.table_alias_simplifier.SqlTableAliasSimplifier object at 0x000001FE3E170690>,
+      ),
+      allow_cte=True,
+    )
+2026-12-03 00:25:39,341 INFO adapter_backed_client.py:240 [MainThread] - Running dry run
+  statement:
+    -- Read Elements From Semantic Model 'customers'
+    -- Metric Time Dimension 'onboarding_date'
+    -- Select: [
+    --   'segment',
+    --   'age_band',
+    --   'city',
+    --   'occupation',
+    --   'risk_band',
+    --   'preferred_channel',
+    --   'next_best_offer',
+    --   'is_active',
+    --   'is_high_value',
+    --   'is_at_risk',
+    --   'is_cross_sell_eligible',
+    --   'onboarding_date__day',
+    --   'onboarding_date__week',
+    --   'onboarding_date__month',
+    --   'onboarding_date__quarter',
+    --   'onboarding_date__year',
+    --   'onboarding_date__extract_year',
+    --   'onboarding_date__extract_quarter',
+    --   'onboarding_date__extract_month',
+    --   'onboarding_date__extract_day',
+    --   'onboarding_date__extract_dow',
+    --   'onboarding_date__extract_doy',
+    -- ]
+    SELECT
+      DATE_TRUNC('day', onboarding_date) AS onboarding_date__day
+      , DATE_TRUNC('week', onboarding_date) AS onboarding_date__week
+      , DATE_TRUNC('month', onboarding_date) AS onboarding_date__month
+      , DATE_TRUNC('quarter', onboarding_date) AS onboarding_date__quarter
+      , DATE_TRUNC('year', onboarding_date) AS onboarding_date__year
+      , EXTRACT(year FROM onboarding_date) AS onboarding_date__extract_year
+      , EXTRACT(quarter FROM onboarding_date) AS onboarding_date__extract_quarter
+      , EXTRACT(month FROM onboarding_date) AS onboarding_date__extract_month
+      , EXTRACT(day FROM onboarding_date) AS onboarding_date__extract_day
+      , EXTRACT(isodow FROM onboarding_date) AS onboarding_date__extract_dow
+      , EXTRACT(doy FROM onboarding_date) AS onboarding_date__extract_doy
+      , segment
+      , age_band
+      , city
+      , occupation
+      , risk_band
+      , preferred_channel
+      , next_best_offer
+      , is_active
+      , is_high_value
+      , is_at_risk
+      , is_cross_sell_eligible
+    FROM "databank"."main"."mart_customer_360" customers_src_0
+  param_dict: {}
+2026-12-03 00:25:39,351 INFO adapter_backed_client.py:288 [MainThread] - Finished running the dry run (runtime=0.01s)
+2026-12-03 00:25:39,467 INFO graph_builder.py:87 [MainThread] - Generated semantic graph. (node_count=57, edge_count=83, duration=0.00 s)
+2026-12-03 00:25:39,478 INFO dataflow_to_sql.py:114 [MainThread] - Using option set for SQL generation:
+  optimization_level: O5
+  option_set:
+    SqlGenerationOptionSet(
+      optimizers=(
+        <metricflow.sql.optimizer.column_pruning.column_pruner.SqlColumnPrunerOptimizer object at 0x000001FE3DF9FC50>,
+        <metricflow.sql.optimizer.rewriting_sub_query_reducer.SqlRewritingSubQueryReducer object at 0x000001FE3E18FC50>,
+        <metricflow.sql.optimizer.table_alias_simplifier.SqlTableAliasSimplifier object at 0x000001FE3E170F50>,
+      ),
+      allow_cte=True,
+    )
+2026-12-03 00:25:39,480 INFO adapter_backed_client.py:240 [MainThread] - Running dry run
+  statement:
+    -- Read Elements From Semantic Model 'branches'
+    -- Select: ['branch']
+    SELECT
+      branch_id AS branch
+    FROM "databank"."main"."dim_branch" branches_src_2
+  param_dict: {}
+2026-12-03 00:25:39,487 INFO adapter_backed_client.py:288 [MainThread] - Finished running the dry run (runtime=0.01s)
+2026-12-03 00:25:39,487 INFO dataflow_to_sql.py:114 [MainThread] - Using option set for SQL generation:
+  optimization_level: O5
+  option_set:
+    SqlGenerationOptionSet(
+      optimizers=(
+        <metricflow.sql.optimizer.column_pruning.column_pruner.SqlColumnPrunerOptimizer object at 0x000001FE3E55F490>,
+        <metricflow.sql.optimizer.rewriting_sub_query_reducer.SqlRewritingSubQueryReducer object at 0x000001FE3E55E650>,
+        <metricflow.sql.optimizer.table_alias_simplifier.SqlTableAliasSimplifier object at 0x000001FE3E55FE10>,
+      ),
+      allow_cte=True,
+    )
+2026-12-03 00:25:39,491 INFO adapter_backed_client.py:240 [MainThread] - Running dry run
+  statement:
+    -- Read Elements From Semantic Model 'customers'
+    -- Metric Time Dimension 'onboarding_date'
+    -- Select: ['customer', 'branch']
+    SELECT
+      customer_id AS customer
+      , branch_id AS branch
+    FROM "databank"."main"."mart_customer_360" customers_src_2
+  param_dict: {}
+2026-12-03 00:25:39,499 INFO adapter_backed_client.py:288 [MainThread] - Finished running the dry run (runtime=0.01s)
+2026-12-03 00:25:39,633 INFO graph_builder.py:87 [MainThread] - Generated semantic graph. (node_count=57, edge_count=83, duration=0.01 s)
+2026-12-03 00:25:39,679 INFO dataflow_to_sql.py:114 [MainThread] - Using option set for SQL generation:
+  optimization_level: O5
+  option_set:
+    SqlGenerationOptionSet(
+      optimizers=(
+        <metricflow.sql.optimizer.column_pruning.column_pruner.SqlColumnPrunerOptimizer object at 0x000001FE3E55E780>,
+        <metricflow.sql.optimizer.rewriting_sub_query_reducer.SqlRewritingSubQueryReducer object at 0x000001FE3E55D6E0>,
+        <metricflow.sql.optimizer.table_alias_simplifier.SqlTableAliasSimplifier object at 0x000001FE3E55FA80>,
+      ),
+      allow_cte=True,
+    )
+2026-12-03 00:25:39,686 INFO adapter_backed_client.py:240 [MainThread] - Running dry run
+  statement:
+    -- Read Elements From Semantic Model 'customers'
+    -- Metric Time Dimension 'onboarding_date'
+    -- Select: [
+    --   '__customers',
+    --   '__active_customers',
+    --   '__high_value_customers',
+    --   '__total_balance_xof',
+    --   '__products_held',
+    --   '__digitally_engaged_customers',
+    --   '__transactions_90d',
+    --   '__digital_transactions_90d',
+    --   '__at_risk_customers',
+    --   '__high_value_at_risk_customers',
+    --   '__open_complaints',
+    --   '__cross_sell_eligible_customers',
+    --   '__offers_received',
+    --   '__offers_accepted',
+    --   '__open_potential_value_xof',
+    -- ]
+    SELECT
+      1 AS __customers
+      , case when is_active then 1 else 0 end AS __active_customers
+      , case when is_high_value then 1 else 0 end AS __high_value_customers
+      , total_balance_xof AS __total_balance_xof
+      , products_held AS __products_held
+      , case when is_digitally_engaged then 1 else 0 end AS __digitally_engaged_customers
+      , txn_90d AS __transactions_90d
+      , digital_txn_90d AS __digital_transactions_90d
+      , case when is_at_risk then 1 else 0 end AS __at_risk_customers
+      , case when is_high_value_at_risk then 1 else 0 end AS __high_value_at_risk_customers
+      , open_complaints AS __open_complaints
+      , case when is_cross_sell_eligible then 1 else 0 end AS __cross_sell_eligible_customers
+      , offers_received AS __offers_received
+      , offers_accepted AS __offers_accepted
+      , open_potential_value_xof AS __open_potential_value_xof
+    FROM "databank"."main"."mart_customer_360" customers_src_4
+  param_dict: {}
+2026-12-03 00:25:39,697 INFO adapter_backed_client.py:288 [MainThread] - Finished running the dry run (runtime=0.01s)
+2026-12-03 00:25:39,789 INFO graph_builder.py:87 [MainThread] - Generated semantic graph. (node_count=57, edge_count=83, duration=0.01 s)
+2026-12-03 00:25:39,799 INFO performance_helpers.py:60 [MainThread] - [START D0] cache_output_data_sets for 5 nodes
+2026-12-03 00:25:39,810 INFO performance_helpers.py:92 [MainThread] - [END D0] cache_output_data_sets for 5 nodes [duration=0.01 s]
+2026-12-03 00:25:39,814 INFO performance_helpers.py:60 [MainThread] - [START D0] Explain Request
+2026-12-03 00:25:39,814 INFO performance_helpers.py:60 [MainThread] - [START D1] MetricFlowQueryParser.parse_and_validate_query()
+2026-12-03 00:25:39,814 INFO performance_helpers.py:60 [MainThread] - [START D2] MetricFlowQueryResolver.resolve_query()
+2026-12-03 00:25:39,819 INFO performance_helpers.py:60 [MainThread] - [START D3] WhereFilterSpecResolver.resolve_lookup()
+2026-12-03 00:25:39,820 INFO performance_helpers.py:92 [MainThread] - [END D3] WhereFilterSpecResolver.resolve_lookup() [duration=0.00 s]
+2026-12-03 00:25:39,820 INFO performance_helpers.py:92 [MainThread] - [END D2] MetricFlowQueryResolver.resolve_query() [duration=0.01 s]
+2026-12-03 00:25:39,821 INFO performance_helpers.py:92 [MainThread] - [END D1] MetricFlowQueryParser.parse_and_validate_query() [duration=0.01 s]
+2026-12-03 00:25:39,822 INFO metricflow_engine.py:615 [MainThread] - Building dataflow plan (dataflow_plan_optimizations={SOURCE_SCAN})
+2026-12-03 00:25:39,828 INFO metricflow_engine.py:643 [MainThread] - Building execution plan
+2026-12-03 00:25:39,828 INFO dataflow_to_sql.py:114 [MainThread] - Using option set for SQL generation:
+  optimization_level: O5
+  option_set:
+    SqlGenerationOptionSet(
+      optimizers=(
+        <metricflow.sql.optimizer.column_pruning.column_pruner.SqlColumnPrunerOptimizer object at 0x000001FE3E266E70>,
+        <metricflow.sql.optimizer.rewriting_sub_query_reducer.SqlRewritingSubQueryReducer object at 0x000001FE3E267E30>,
+        <metricflow.sql.optimizer.table_alias_simplifier.SqlTableAliasSimplifier object at 0x000001FE3E266C30>,
+      ),
+      allow_cte=True,
+    )
+2026-12-03 00:25:39,834 INFO performance_helpers.py:92 [MainThread] - [END D0] Explain Request [duration=0.02 s]
+2026-12-03 00:25:39,834 INFO adapter_backed_client.py:240 [MainThread] - Running dry run
+  statement:
+    SELECT
+      metric_time__day
+      , SUM(__customers) AS customers
+    FROM (
+      SELECT
+        DATE_TRUNC('day', onboarding_date) AS metric_time__day
+        , 1 AS __customers
+      FROM "databank"."main"."mart_customer_360" customers_src_10000
+    ) subq_3
+    GROUP BY
+      metric_time__day
+  param_dict: {}
+2026-12-03 00:25:39,846 INFO adapter_backed_client.py:288 [MainThread] - Finished running the dry run (runtime=0.01s)
+2026-12-03 00:25:39,846 INFO performance_helpers.py:60 [MainThread] - [START D0] Explain Request
+2026-12-03 00:25:39,846 INFO performance_helpers.py:60 [MainThread] - [START D1] MetricFlowQueryParser.parse_and_validate_query()
+2026-12-03 00:25:39,847 INFO performance_helpers.py:60 [MainThread] - [START D2] MetricFlowQueryResolver.resolve_query()
+2026-12-03 00:25:39,849 INFO performance_helpers.py:60 [MainThread] - [START D3] WhereFilterSpecResolver.resolve_lookup()
+2026-12-03 00:25:39,849 INFO performance_helpers.py:92 [MainThread] - [END D3] WhereFilterSpecResolver.resolve_lookup() [duration=0.00 s]
+2026-12-03 00:25:39,849 INFO performance_helpers.py:92 [MainThread] - [END D2] MetricFlowQueryResolver.resolve_query() [duration=0.00 s]
+2026-12-03 00:25:39,849 INFO performance_helpers.py:92 [MainThread] - [END D1] MetricFlowQueryParser.parse_and_validate_query() [duration=0.00 s]
+2026-12-03 00:25:39,849 INFO metricflow_engine.py:615 [MainThread] - Building dataflow plan (dataflow_plan_optimizations={SOURCE_SCAN})
+2026-12-03 00:25:39,852 INFO metricflow_engine.py:643 [MainThread] - Building execution plan
+2026-12-03 00:25:39,852 INFO dataflow_to_sql.py:114 [MainThread] - Using option set for SQL generation:
+  optimization_level: O5
+  option_set:
+    SqlGenerationOptionSet(
+      optimizers=(
+        <metricflow.sql.optimizer.column_pruning.column_pruner.SqlColumnPrunerOptimizer object at 0x000001FE3E75B020>,
+        <metricflow.sql.optimizer.rewriting_sub_query_reducer.SqlRewritingSubQueryReducer object at 0x000001FE3E75A470>,
+        <metricflow.sql.optimizer.table_alias_simplifier.SqlTableAliasSimplifier object at 0x000001FE3E75B460>,
+      ),
+      allow_cte=True,
+    )
+2026-12-03 00:25:39,858 INFO performance_helpers.py:92 [MainThread] - [END D0] Explain Request [duration=0.01 s]
+2026-12-03 00:25:39,858 INFO adapter_backed_client.py:240 [MainThread] - Running dry run
+  statement:
+    SELECT
+      metric_time__day
+      , SUM(__active_customers) AS active_customers
+    FROM (
+      SELECT
+        DATE_TRUNC('day', onboarding_date) AS metric_time__day
+        , case when is_active then 1 else 0 end AS __active_customers
+      FROM "databank"."main"."mart_customer_360" customers_src_10000
+    ) subq_3
+    GROUP BY
+      metric_time__day
+  param_dict: {}
+2026-12-03 00:25:39,866 INFO adapter_backed_client.py:288 [MainThread] - Finished running the dry run (runtime=0.01s)
+2026-12-03 00:25:39,866 INFO performance_helpers.py:60 [MainThread] - [START D0] Explain Request
+2026-12-03 00:25:39,866 INFO performance_helpers.py:60 [MainThread] - [START D1] MetricFlowQueryParser.parse_and_validate_query()
+2026-12-03 00:25:39,866 INFO performance_helpers.py:60 [MainThread] - [START D2] MetricFlowQueryResolver.resolve_query()
+2026-12-03 00:25:39,867 INFO performance_helpers.py:60 [MainThread] - [START D3] WhereFilterSpecResolver.resolve_lookup()
+2026-12-03 00:25:39,868 INFO performance_helpers.py:92 [MainThread] - [END D3] WhereFilterSpecResolver.resolve_lookup() [duration=0.00 s]
+2026-12-03 00:25:39,868 INFO performance_helpers.py:92 [MainThread] - [END D2] MetricFlowQueryResolver.resolve_query() [duration=0.00 s]
+2026-12-03 00:25:39,868 INFO performance_helpers.py:92 [MainThread] - [END D1] MetricFlowQueryParser.parse_and_validate_query() [duration=0.00 s]
+2026-12-03 00:25:39,868 INFO metricflow_engine.py:615 [MainThread] - Building dataflow plan (dataflow_plan_optimizations={SOURCE_SCAN})
+2026-12-03 00:25:39,870 INFO metricflow_engine.py:643 [MainThread] - Building execution plan
+2026-12-03 00:25:39,870 INFO dataflow_to_sql.py:114 [MainThread] - Using option set for SQL generation:
+  optimization_level: O5
+  option_set:
+    SqlGenerationOptionSet(
+      optimizers=(
+        <metricflow.sql.optimizer.column_pruning.column_pruner.SqlColumnPrunerOptimizer object at 0x000001FE3E75B570>,
+        <metricflow.sql.optimizer.rewriting_sub_query_reducer.SqlRewritingSubQueryReducer object at 0x000001FE3E75A470>,
+        <metricflow.sql.optimizer.table_alias_simplifier.SqlTableAliasSimplifier object at 0x000001FE3E75B240>,
+      ),
+      allow_cte=True,
+    )
+2026-12-03 00:25:39,878 INFO performance_helpers.py:92 [MainThread] - [END D0] Explain Request [duration=0.01 s]
+2026-12-03 00:25:39,878 INFO adapter_backed_client.py:240 [MainThread] - Running dry run
+  statement:
+    SELECT
+      metric_time__day
+      , CAST(active_customers AS DOUBLE) / CAST(NULLIF(customers, 0) AS DOUBLE) AS active_customer_rate
+    FROM (
+      SELECT
+        metric_time__day
+        , SUM(__active_customers) AS active_customers
+        , SUM(__customers) AS customers
+      FROM (
+        SELECT
+          DATE_TRUNC('day', onboarding_date) AS metric_time__day
+          , 1 AS __customers
+          , case when is_active then 1 else 0 end AS __active_customers
+        FROM "databank"."main"."mart_customer_360" customers_src_10000
+      ) subq_3
+      GROUP BY
+        metric_time__day
+    ) subq_5
+  param_dict: {}
+2026-12-03 00:25:39,887 INFO adapter_backed_client.py:288 [MainThread] - Finished running the dry run (runtime=0.01s)
+2026-12-03 00:25:39,887 INFO performance_helpers.py:60 [MainThread] - [START D0] Explain Request
+2026-12-03 00:25:39,888 INFO performance_helpers.py:60 [MainThread] - [START D1] MetricFlowQueryParser.parse_and_validate_query()
+2026-12-03 00:25:39,888 INFO performance_helpers.py:60 [MainThread] - [START D2] MetricFlowQueryResolver.resolve_query()
+2026-12-03 00:25:39,891 INFO performance_helpers.py:60 [MainThread] - [START D3] WhereFilterSpecResolver.resolve_lookup()
+2026-12-03 00:25:39,891 INFO performance_helpers.py:92 [MainThread] - [END D3] WhereFilterSpecResolver.resolve_lookup() [duration=0.00 s]
+2026-12-03 00:25:39,891 INFO performance_helpers.py:92 [MainThread] - [END D2] MetricFlowQueryResolver.resolve_query() [duration=0.00 s]
+2026-12-03 00:25:39,891 INFO performance_helpers.py:92 [MainThread] - [END D1] MetricFlowQueryParser.parse_and_validate_query() [duration=0.00 s]
+2026-12-03 00:25:39,891 INFO metricflow_engine.py:615 [MainThread] - Building dataflow plan (dataflow_plan_optimizations={SOURCE_SCAN})
+2026-12-03 00:25:39,894 INFO metricflow_engine.py:643 [MainThread] - Building execution plan
+2026-12-03 00:25:39,894 INFO dataflow_to_sql.py:114 [MainThread] - Using option set for SQL generation:
+  optimization_level: O5
+  option_set:
+    SqlGenerationOptionSet(
+      optimizers=(
+        <metricflow.sql.optimizer.column_pruning.column_pruner.SqlColumnPrunerOptimizer object at 0x000001FE3E782850>,
+        <metricflow.sql.optimizer.rewriting_sub_query_reducer.SqlRewritingSubQueryReducer object at 0x000001FE3E780D50>,
+        <metricflow.sql.optimizer.table_alias_simplifier.SqlTableAliasSimplifier object at 0x000001FE3E782B50>,
+      ),
+      allow_cte=True,
+    )
+2026-12-03 00:25:39,899 INFO performance_helpers.py:92 [MainThread] - [END D0] Explain Request [duration=0.01 s]
+2026-12-03 00:25:39,899 INFO adapter_backed_client.py:240 [MainThread] - Running dry run
+  statement:
+    SELECT
+      metric_time__day
+      , SUM(__high_value_customers) AS high_value_customers
+    FROM (
+      SELECT
+        DATE_TRUNC('day', onboarding_date) AS metric_time__day
+        , case when is_high_value then 1 else 0 end AS __high_value_customers
+      FROM "databank"."main"."mart_customer_360" customers_src_10000
+    ) subq_3
+    GROUP BY
+      metric_time__day
+  param_dict: {}
+2026-12-03 00:25:39,908 INFO adapter_backed_client.py:288 [MainThread] - Finished running the dry run (runtime=0.01s)
+2026-12-03 00:25:39,908 INFO performance_helpers.py:60 [MainThread] - [START D0] Explain Request
+2026-12-03 00:25:39,908 INFO performance_helpers.py:60 [MainThread] - [START D1] MetricFlowQueryParser.parse_and_validate_query()
+2026-12-03 00:25:39,909 INFO performance_helpers.py:60 [MainThread] - [START D2] MetricFlowQueryResolver.resolve_query()
+2026-12-03 00:25:39,910 INFO performance_helpers.py:60 [MainThread] - [START D3] WhereFilterSpecResolver.resolve_lookup()
+2026-12-03 00:25:39,911 INFO performance_helpers.py:92 [MainThread] - [END D3] WhereFilterSpecResolver.resolve_lookup() [duration=0.00 s]
+2026-12-03 00:25:39,911 INFO performance_helpers.py:92 [MainThread] - [END D2] MetricFlowQueryResolver.resolve_query() [duration=0.00 s]
+2026-12-03 00:25:39,911 INFO performance_helpers.py:92 [MainThread] - [END D1] MetricFlowQueryParser.parse_and_validate_query() [duration=0.00 s]
+2026-12-03 00:25:39,911 INFO metricflow_engine.py:615 [MainThread] - Building dataflow plan (dataflow_plan_optimizations={SOURCE_SCAN})
+2026-12-03 00:25:39,913 INFO metricflow_engine.py:643 [MainThread] - Building execution plan
+2026-12-03 00:25:39,914 INFO dataflow_to_sql.py:114 [MainThread] - Using option set for SQL generation:
+  optimization_level: O5
+  option_set:
+    SqlGenerationOptionSet(
+      optimizers=(
+        <metricflow.sql.optimizer.column_pruning.column_pruner.SqlColumnPrunerOptimizer object at 0x000001FE3E782950>,
+        <metricflow.sql.optimizer.rewriting_sub_query_reducer.SqlRewritingSubQueryReducer object at 0x000001FE3E780A50>,
+        <metricflow.sql.optimizer.table_alias_simplifier.SqlTableAliasSimplifier object at 0x000001FE3E780D50>,
+      ),
+      allow_cte=True,
+    )
+2026-12-03 00:25:39,918 INFO performance_helpers.py:92 [MainThread] - [END D0] Explain Request [duration=0.01 s]
+2026-12-03 00:25:39,919 INFO adapter_backed_client.py:240 [MainThread] - Running dry run
+  statement:
+    SELECT
+      DATE_TRUNC('day', onboarding_date) AS metric_time__day
+      , SUM(total_balance_xof) AS total_balance_xof
+    FROM "databank"."main"."mart_customer_360" customers_src_10000
+    GROUP BY
+      DATE_TRUNC('day', onboarding_date)
+  param_dict: {}
+2026-12-03 00:25:39,926 INFO adapter_backed_client.py:288 [MainThread] - Finished running the dry run (runtime=0.01s)
+2026-12-03 00:25:39,926 INFO performance_helpers.py:60 [MainThread] - [START D0] Explain Request
+2026-12-03 00:25:39,927 INFO performance_helpers.py:60 [MainThread] - [START D1] MetricFlowQueryParser.parse_and_validate_query()
+2026-12-03 00:25:39,927 INFO performance_helpers.py:60 [MainThread] - [START D2] MetricFlowQueryResolver.resolve_query()
+2026-12-03 00:25:39,929 INFO performance_helpers.py:60 [MainThread] - [START D3] WhereFilterSpecResolver.resolve_lookup()
+2026-12-03 00:25:39,929 INFO performance_helpers.py:92 [MainThread] - [END D3] WhereFilterSpecResolver.resolve_lookup() [duration=0.00 s]
+2026-12-03 00:25:39,929 INFO performance_helpers.py:92 [MainThread] - [END D2] MetricFlowQueryResolver.resolve_query() [duration=0.00 s]
+2026-12-03 00:25:39,929 INFO performance_helpers.py:92 [MainThread] - [END D1] MetricFlowQueryParser.parse_and_validate_query() [duration=0.00 s]
+2026-12-03 00:25:39,929 INFO metricflow_engine.py:615 [MainThread] - Building dataflow plan (dataflow_plan_optimizations={SOURCE_SCAN})
+2026-12-03 00:25:39,932 INFO metricflow_engine.py:643 [MainThread] - Building execution plan
+2026-12-03 00:25:39,932 INFO dataflow_to_sql.py:114 [MainThread] - Using option set for SQL generation:
+  optimization_level: O5
+  option_set:
+    SqlGenerationOptionSet(
+      optimizers=(
+        <metricflow.sql.optimizer.column_pruning.column_pruner.SqlColumnPrunerOptimizer object at 0x000001FE3E547200>,
+        <metricflow.sql.optimizer.rewriting_sub_query_reducer.SqlRewritingSubQueryReducer object at 0x000001FE3F8547D0>,
+        <metricflow.sql.optimizer.table_alias_simplifier.SqlTableAliasSimplifier object at 0x000001FE3F8549B0>,
+      ),
+      allow_cte=True,
+    )
+2026-12-03 00:25:39,936 INFO performance_helpers.py:92 [MainThread] - [END D0] Explain Request [duration=0.01 s]
+2026-12-03 00:25:39,937 INFO adapter_backed_client.py:240 [MainThread] - Running dry run
+  statement:
+    SELECT
+      DATE_TRUNC('day', onboarding_date) AS metric_time__day
+      , SUM(products_held) AS products_held
+    FROM "databank"."main"."mart_customer_360" customers_src_10000
+    GROUP BY
+      DATE_TRUNC('day', onboarding_date)
+  param_dict: {}
+2026-12-03 00:25:39,945 INFO adapter_backed_client.py:288 [MainThread] - Finished running the dry run (runtime=0.01s)
+2026-12-03 00:25:39,945 INFO performance_helpers.py:60 [MainThread] - [START D0] Explain Request
+2026-12-03 00:25:39,945 INFO performance_helpers.py:60 [MainThread] - [START D1] MetricFlowQueryParser.parse_and_validate_query()
+2026-12-03 00:25:39,946 INFO performance_helpers.py:60 [MainThread] - [START D2] MetricFlowQueryResolver.resolve_query()
+2026-12-03 00:25:39,947 INFO performance_helpers.py:60 [MainThread] - [START D3] WhereFilterSpecResolver.resolve_lookup()
+2026-12-03 00:25:39,947 INFO performance_helpers.py:92 [MainThread] - [END D3] WhereFilterSpecResolver.resolve_lookup() [duration=0.00 s]
+2026-12-03 00:25:39,947 INFO performance_helpers.py:92 [MainThread] - [END D2] MetricFlowQueryResolver.resolve_query() [duration=0.00 s]
+2026-12-03 00:25:39,947 INFO performance_helpers.py:92 [MainThread] - [END D1] MetricFlowQueryParser.parse_and_validate_query() [duration=0.00 s]
+2026-12-03 00:25:39,947 INFO metricflow_engine.py:615 [MainThread] - Building dataflow plan (dataflow_plan_optimizations={SOURCE_SCAN})
+2026-12-03 00:25:39,949 INFO metricflow_engine.py:643 [MainThread] - Building execution plan
+2026-12-03 00:25:39,949 INFO dataflow_to_sql.py:114 [MainThread] - Using option set for SQL generation:
+  optimization_level: O5
+  option_set:
+    SqlGenerationOptionSet(
+      optimizers=(
+        <metricflow.sql.optimizer.column_pruning.column_pruner.SqlColumnPrunerOptimizer object at 0x000001FE3F854F50>,
+        <metricflow.sql.optimizer.rewriting_sub_query_reducer.SqlRewritingSubQueryReducer object at 0x000001FE3F854AA0>,
+        <metricflow.sql.optimizer.table_alias_simplifier.SqlTableAliasSimplifier object at 0x000001FE3F854C80>,
+      ),
+      allow_cte=True,
+    )
+2026-12-03 00:25:39,956 INFO performance_helpers.py:92 [MainThread] - [END D0] Explain Request [duration=0.01 s]
+2026-12-03 00:25:39,956 INFO adapter_backed_client.py:240 [MainThread] - Running dry run
+  statement:
+    SELECT
+      metric_time__day
+      , CAST(products_held AS DOUBLE) / CAST(NULLIF(customers, 0) AS DOUBLE) AS avg_products_per_customer
+    FROM (
+      SELECT
+        metric_time__day
+        , SUM(__products_held) AS products_held
+        , SUM(__customers) AS customers
+      FROM (
+        SELECT
+          DATE_TRUNC('day', onboarding_date) AS metric_time__day
+          , 1 AS __customers
+          , products_held AS __products_held
+        FROM "databank"."main"."mart_customer_360" customers_src_10000
+      ) subq_3
+      GROUP BY
+        metric_time__day
+    ) subq_5
+  param_dict: {}
+2026-12-03 00:25:39,964 INFO adapter_backed_client.py:288 [MainThread] - Finished running the dry run (runtime=0.01s)
+2026-12-03 00:25:39,964 INFO performance_helpers.py:60 [MainThread] - [START D0] Explain Request
+2026-12-03 00:25:39,964 INFO performance_helpers.py:60 [MainThread] - [START D1] MetricFlowQueryParser.parse_and_validate_query()
+2026-12-03 00:25:39,964 INFO performance_helpers.py:60 [MainThread] - [START D2] MetricFlowQueryResolver.resolve_query()
+2026-12-03 00:25:39,966 INFO performance_helpers.py:60 [MainThread] - [START D3] WhereFilterSpecResolver.resolve_lookup()
+2026-12-03 00:25:39,966 INFO performance_helpers.py:92 [MainThread] - [END D3] WhereFilterSpecResolver.resolve_lookup() [duration=0.00 s]
+2026-12-03 00:25:39,967 INFO performance_helpers.py:92 [MainThread] - [END D2] MetricFlowQueryResolver.resolve_query() [duration=0.00 s]
+2026-12-03 00:25:39,967 INFO performance_helpers.py:92 [MainThread] - [END D1] MetricFlowQueryParser.parse_and_validate_query() [duration=0.00 s]
+2026-12-03 00:25:39,967 INFO metricflow_engine.py:615 [MainThread] - Building dataflow plan (dataflow_plan_optimizations={SOURCE_SCAN})
+2026-12-03 00:25:39,970 INFO metricflow_engine.py:643 [MainThread] - Building execution plan
+2026-12-03 00:25:39,971 INFO dataflow_to_sql.py:114 [MainThread] - Using option set for SQL generation:
+  optimization_level: O5
+  option_set:
+    SqlGenerationOptionSet(
+      optimizers=(
+        <metricflow.sql.optimizer.column_pruning.column_pruner.SqlColumnPrunerOptimizer object at 0x000001FE3E7DF850>,
+        <metricflow.sql.optimizer.rewriting_sub_query_reducer.SqlRewritingSubQueryReducer object at 0x000001FE3E7DF930>,
+        <metricflow.sql.optimizer.table_alias_simplifier.SqlTableAliasSimplifier object at 0x000001FE3E7DE0B0>,
+      ),
+      allow_cte=True,
+    )
+2026-12-03 00:25:39,976 INFO performance_helpers.py:92 [MainThread] - [END D0] Explain Request [duration=0.01 s]
+2026-12-03 00:25:39,976 INFO adapter_backed_client.py:240 [MainThread] - Running dry run
+  statement:
+    SELECT
+      metric_time__day
+      , SUM(__digitally_engaged_customers) AS digitally_engaged_customers
+    FROM (
+      SELECT
+        DATE_TRUNC('day', onboarding_date) AS metric_time__day
+        , case when is_digitally_engaged then 1 else 0 end AS __digitally_engaged_customers
+      FROM "databank"."main"."mart_customer_360" customers_src_10000
+    ) subq_3
+    GROUP BY
+      metric_time__day
+  param_dict: {}
+2026-12-03 00:25:39,983 INFO adapter_backed_client.py:288 [MainThread] - Finished running the dry run (runtime=0.01s)
+2026-12-03 00:25:39,983 INFO performance_helpers.py:60 [MainThread] - [START D0] Explain Request
+2026-12-03 00:25:39,983 INFO performance_helpers.py:60 [MainThread] - [START D1] MetricFlowQueryParser.parse_and_validate_query()
+2026-12-03 00:25:39,984 INFO performance_helpers.py:60 [MainThread] - [START D2] MetricFlowQueryResolver.resolve_query()
+2026-12-03 00:25:39,984 INFO performance_helpers.py:60 [MainThread] - [START D3] WhereFilterSpecResolver.resolve_lookup()
+2026-12-03 00:25:39,985 INFO performance_helpers.py:92 [MainThread] - [END D3] WhereFilterSpecResolver.resolve_lookup() [duration=0.00 s]
+2026-12-03 00:25:39,985 INFO performance_helpers.py:92 [MainThread] - [END D2] MetricFlowQueryResolver.resolve_query() [duration=0.00 s]
+2026-12-03 00:25:39,985 INFO performance_helpers.py:92 [MainThread] - [END D1] MetricFlowQueryParser.parse_and_validate_query() [duration=0.00 s]
+2026-12-03 00:25:39,985 INFO metricflow_engine.py:615 [MainThread] - Building dataflow plan (dataflow_plan_optimizations={SOURCE_SCAN})
+2026-12-03 00:25:39,987 INFO metricflow_engine.py:643 [MainThread] - Building execution plan
+2026-12-03 00:25:39,988 INFO dataflow_to_sql.py:114 [MainThread] - Using option set for SQL generation:
+  optimization_level: O5
+  option_set:
+    SqlGenerationOptionSet(
+      optimizers=(
+        <metricflow.sql.optimizer.column_pruning.column_pruner.SqlColumnPrunerOptimizer object at 0x000001FE3E7DF930>,
+        <metricflow.sql.optimizer.rewriting_sub_query_reducer.SqlRewritingSubQueryReducer object at 0x000001FE3E7DFAF0>,
+        <metricflow.sql.optimizer.table_alias_simplifier.SqlTableAliasSimplifier object at 0x000001FE3E7DF850>,
+      ),
+      allow_cte=True,
+    )
+2026-12-03 00:25:39,993 INFO performance_helpers.py:92 [MainThread] - [END D0] Explain Request [duration=0.01 s]
+2026-12-03 00:25:39,994 INFO adapter_backed_client.py:240 [MainThread] - Running dry run
+  statement:
+    SELECT
+      metric_time__day
+      , CAST(digitally_engaged_customers AS DOUBLE) / CAST(NULLIF(customers, 0) AS DOUBLE) AS digital_engagement_rate
+    FROM (
+      SELECT
+        metric_time__day
+        , SUM(__digitally_engaged_customers) AS digitally_engaged_customers
+        , SUM(__customers) AS customers
+      FROM (
+        SELECT
+          DATE_TRUNC('day', onboarding_date) AS metric_time__day
+          , 1 AS __customers
+          , case when is_digitally_engaged then 1 else 0 end AS __digitally_engaged_customers
+        FROM "databank"."main"."mart_customer_360" customers_src_10000
+      ) subq_3
+      GROUP BY
+        metric_time__day
+    ) subq_5
+  param_dict: {}
+2026-12-03 00:25:40,002 INFO adapter_backed_client.py:288 [MainThread] - Finished running the dry run (runtime=0.01s)
+2026-12-03 00:25:40,002 INFO performance_helpers.py:60 [MainThread] - [START D0] Explain Request
+2026-12-03 00:25:40,003 INFO performance_helpers.py:60 [MainThread] - [START D1] MetricFlowQueryParser.parse_and_validate_query()
+2026-12-03 00:25:40,003 INFO performance_helpers.py:60 [MainThread] - [START D2] MetricFlowQueryResolver.resolve_query()
+2026-12-03 00:25:40,005 INFO performance_helpers.py:60 [MainThread] - [START D3] WhereFilterSpecResolver.resolve_lookup()
+2026-12-03 00:25:40,006 INFO performance_helpers.py:92 [MainThread] - [END D3] WhereFilterSpecResolver.resolve_lookup() [duration=0.00 s]
+2026-12-03 00:25:40,006 INFO performance_helpers.py:92 [MainThread] - [END D2] MetricFlowQueryResolver.resolve_query() [duration=0.00 s]
+2026-12-03 00:25:40,006 INFO performance_helpers.py:92 [MainThread] - [END D1] MetricFlowQueryParser.parse_and_validate_query() [duration=0.00 s]
+2026-12-03 00:25:40,006 INFO metricflow_engine.py:615 [MainThread] - Building dataflow plan (dataflow_plan_optimizations={SOURCE_SCAN})
+2026-12-03 00:25:40,008 INFO metricflow_engine.py:643 [MainThread] - Building execution plan
+2026-12-03 00:25:40,008 INFO dataflow_to_sql.py:114 [MainThread] - Using option set for SQL generation:
+  optimization_level: O5
+  option_set:
+    SqlGenerationOptionSet(
+      optimizers=(
+        <metricflow.sql.optimizer.column_pruning.column_pruner.SqlColumnPrunerOptimizer object at 0x000001FE3E77E5B0>,
+        <metricflow.sql.optimizer.rewriting_sub_query_reducer.SqlRewritingSubQueryReducer object at 0x000001FE3E7D8AE0>,
+        <metricflow.sql.optimizer.table_alias_simplifier.SqlTableAliasSimplifier object at 0x000001FE3E7D93D0>,
+      ),
+      allow_cte=True,
+    )
+2026-12-03 00:25:40,013 INFO performance_helpers.py:92 [MainThread] - [END D0] Explain Request [duration=0.01 s]
+2026-12-03 00:25:40,013 INFO adapter_backed_client.py:240 [MainThread] - Running dry run
+  statement:
+    SELECT
+      DATE_TRUNC('day', onboarding_date) AS metric_time__day
+      , SUM(txn_90d) AS transactions_90d
+    FROM "databank"."main"."mart_customer_360" customers_src_10000
+    GROUP BY
+      DATE_TRUNC('day', onboarding_date)
+  param_dict: {}
+2026-12-03 00:25:40,020 INFO adapter_backed_client.py:288 [MainThread] - Finished running the dry run (runtime=0.01s)
+2026-12-03 00:25:40,021 INFO performance_helpers.py:60 [MainThread] - [START D0] Explain Request
+2026-12-03 00:25:40,021 INFO performance_helpers.py:60 [MainThread] - [START D1] MetricFlowQueryParser.parse_and_validate_query()
+2026-12-03 00:25:40,021 INFO performance_helpers.py:60 [MainThread] - [START D2] MetricFlowQueryResolver.resolve_query()
+2026-12-03 00:25:40,023 INFO performance_helpers.py:60 [MainThread] - [START D3] WhereFilterSpecResolver.resolve_lookup()
+2026-12-03 00:25:40,024 INFO performance_helpers.py:92 [MainThread] - [END D3] WhereFilterSpecResolver.resolve_lookup() [duration=0.00 s]
+2026-12-03 00:25:40,024 INFO performance_helpers.py:92 [MainThread] - [END D2] MetricFlowQueryResolver.resolve_query() [duration=0.00 s]
+2026-12-03 00:25:40,024 INFO performance_helpers.py:92 [MainThread] - [END D1] MetricFlowQueryParser.parse_and_validate_query() [duration=0.00 s]
+2026-12-03 00:25:40,024 INFO metricflow_engine.py:615 [MainThread] - Building dataflow plan (dataflow_plan_optimizations={SOURCE_SCAN})
+2026-12-03 00:25:40,026 INFO metricflow_engine.py:643 [MainThread] - Building execution plan
+2026-12-03 00:25:40,027 INFO dataflow_to_sql.py:114 [MainThread] - Using option set for SQL generation:
+  optimization_level: O5
+  option_set:
+    SqlGenerationOptionSet(
+      optimizers=(
+        <metricflow.sql.optimizer.column_pruning.column_pruner.SqlColumnPrunerOptimizer object at 0x000001FE3E78C350>,
+        <metricflow.sql.optimizer.rewriting_sub_query_reducer.SqlRewritingSubQueryReducer object at 0x000001FE3E78D910>,
+        <metricflow.sql.optimizer.table_alias_simplifier.SqlTableAliasSimplifier object at 0x000001FE3E78DD90>,
+      ),
+      allow_cte=True,
+    )
+2026-12-03 00:25:40,032 INFO performance_helpers.py:92 [MainThread] - [END D0] Explain Request [duration=0.01 s]
+2026-12-03 00:25:40,033 INFO adapter_backed_client.py:240 [MainThread] - Running dry run
+  statement:
+    SELECT
+      DATE_TRUNC('day', onboarding_date) AS metric_time__day
+      , SUM(digital_txn_90d) AS digital_transactions_90d
+    FROM "databank"."main"."mart_customer_360" customers_src_10000
+    GROUP BY
+      DATE_TRUNC('day', onboarding_date)
+  param_dict: {}
+2026-12-03 00:25:40,040 INFO adapter_backed_client.py:288 [MainThread] - Finished running the dry run (runtime=0.01s)
+2026-12-03 00:25:40,040 INFO performance_helpers.py:60 [MainThread] - [START D0] Explain Request
+2026-12-03 00:25:40,040 INFO performance_helpers.py:60 [MainThread] - [START D1] MetricFlowQueryParser.parse_and_validate_query()
+2026-12-03 00:25:40,041 INFO performance_helpers.py:60 [MainThread] - [START D2] MetricFlowQueryResolver.resolve_query()
+2026-12-03 00:25:40,041 INFO performance_helpers.py:60 [MainThread] - [START D3] WhereFilterSpecResolver.resolve_lookup()
+2026-12-03 00:25:40,042 INFO performance_helpers.py:92 [MainThread] - [END D3] WhereFilterSpecResolver.resolve_lookup() [duration=0.00 s]
+2026-12-03 00:25:40,042 INFO performance_helpers.py:92 [MainThread] - [END D2] MetricFlowQueryResolver.resolve_query() [duration=0.00 s]
+2026-12-03 00:25:40,042 INFO performance_helpers.py:92 [MainThread] - [END D1] MetricFlowQueryParser.parse_and_validate_query() [duration=0.00 s]
+2026-12-03 00:25:40,042 INFO metricflow_engine.py:615 [MainThread] - Building dataflow plan (dataflow_plan_optimizations={SOURCE_SCAN})
+2026-12-03 00:25:40,044 INFO metricflow_engine.py:643 [MainThread] - Building execution plan
+2026-12-03 00:25:40,044 INFO dataflow_to_sql.py:114 [MainThread] - Using option set for SQL generation:
+  optimization_level: O5
+  option_set:
+    SqlGenerationOptionSet(
+      optimizers=(
+        <metricflow.sql.optimizer.column_pruning.column_pruner.SqlColumnPrunerOptimizer object at 0x000001FE3E78DFD0>,
+        <metricflow.sql.optimizer.rewriting_sub_query_reducer.SqlRewritingSubQueryReducer object at 0x000001FE3E78EB10>,
+        <metricflow.sql.optimizer.table_alias_simplifier.SqlTableAliasSimplifier object at 0x000001FE3E78F290>,
+      ),
+      allow_cte=True,
+    )
+2026-12-03 00:25:40,050 INFO performance_helpers.py:92 [MainThread] - [END D0] Explain Request [duration=0.01 s]
+2026-12-03 00:25:40,050 INFO adapter_backed_client.py:240 [MainThread] - Running dry run
+  statement:
+    SELECT
+      metric_time__day
+      , CAST(digital_transactions_90d AS DOUBLE) / CAST(NULLIF(transactions_90d, 0) AS DOUBLE) AS digital_transaction_share
+    FROM (
+      SELECT
+        DATE_TRUNC('day', onboarding_date) AS metric_time__day
+        , SUM(digital_txn_90d) AS digital_transactions_90d
+        , SUM(txn_90d) AS transactions_90d
+      FROM "databank"."main"."mart_customer_360" customers_src_10000
+      GROUP BY
+        DATE_TRUNC('day', onboarding_date)
+    ) subq_5
+  param_dict: {}
+2026-12-03 00:25:40,059 INFO adapter_backed_client.py:288 [MainThread] - Finished running the dry run (runtime=0.01s)
+2026-12-03 00:25:40,059 INFO performance_helpers.py:60 [MainThread] - [START D0] Explain Request
+2026-12-03 00:25:40,059 INFO performance_helpers.py:60 [MainThread] - [START D1] MetricFlowQueryParser.parse_and_validate_query()
+2026-12-03 00:25:40,059 INFO performance_helpers.py:60 [MainThread] - [START D2] MetricFlowQueryResolver.resolve_query()
+2026-12-03 00:25:40,061 INFO performance_helpers.py:60 [MainThread] - [START D3] WhereFilterSpecResolver.resolve_lookup()
+2026-12-03 00:25:40,062 INFO performance_helpers.py:92 [MainThread] - [END D3] WhereFilterSpecResolver.resolve_lookup() [duration=0.00 s]
+2026-12-03 00:25:40,062 INFO performance_helpers.py:92 [MainThread] - [END D2] MetricFlowQueryResolver.resolve_query() [duration=0.00 s]
+2026-12-03 00:25:40,062 INFO performance_helpers.py:92 [MainThread] - [END D1] MetricFlowQueryParser.parse_and_validate_query() [duration=0.00 s]
+2026-12-03 00:25:40,062 INFO metricflow_engine.py:615 [MainThread] - Building dataflow plan (dataflow_plan_optimizations={SOURCE_SCAN})
+2026-12-03 00:25:40,065 INFO metricflow_engine.py:643 [MainThread] - Building execution plan
+2026-12-03 00:25:40,065 INFO dataflow_to_sql.py:114 [MainThread] - Using option set for SQL generation:
+  optimization_level: O5
+  option_set:
+    SqlGenerationOptionSet(
+      optimizers=(
+        <metricflow.sql.optimizer.column_pruning.column_pruner.SqlColumnPrunerOptimizer object at 0x000001FE3E75E990>,
+        <metricflow.sql.optimizer.rewriting_sub_query_reducer.SqlRewritingSubQueryReducer object at 0x000001FE3E75E6D0>,
+        <metricflow.sql.optimizer.table_alias_simplifier.SqlTableAliasSimplifier object at 0x000001FE3E75E0A0>,
+      ),
+      allow_cte=True,
+    )
+2026-12-03 00:25:40,069 INFO performance_helpers.py:92 [MainThread] - [END D0] Explain Request [duration=0.01 s]
+2026-12-03 00:25:40,069 INFO adapter_backed_client.py:240 [MainThread] - Running dry run
+  statement:
+    SELECT
+      metric_time__day
+      , SUM(__at_risk_customers) AS at_risk_customers
+    FROM (
+      SELECT
+        DATE_TRUNC('day', onboarding_date) AS metric_time__day
+        , case when is_at_risk then 1 else 0 end AS __at_risk_customers
+      FROM "databank"."main"."mart_customer_360" customers_src_10000
+    ) subq_3
+    GROUP BY
+      metric_time__day
+  param_dict: {}
+2026-12-03 00:25:40,078 INFO adapter_backed_client.py:288 [MainThread] - Finished running the dry run (runtime=0.01s)
+2026-12-03 00:25:40,078 INFO performance_helpers.py:60 [MainThread] - [START D0] Explain Request
+2026-12-03 00:25:40,078 INFO performance_helpers.py:60 [MainThread] - [START D1] MetricFlowQueryParser.parse_and_validate_query()
+2026-12-03 00:25:40,079 INFO performance_helpers.py:60 [MainThread] - [START D2] MetricFlowQueryResolver.resolve_query()
+2026-12-03 00:25:40,080 INFO performance_helpers.py:60 [MainThread] - [START D3] WhereFilterSpecResolver.resolve_lookup()
+2026-12-03 00:25:40,080 INFO performance_helpers.py:92 [MainThread] - [END D3] WhereFilterSpecResolver.resolve_lookup() [duration=0.00 s]
+2026-12-03 00:25:40,080 INFO performance_helpers.py:92 [MainThread] - [END D2] MetricFlowQueryResolver.resolve_query() [duration=0.00 s]
+2026-12-03 00:25:40,080 INFO performance_helpers.py:92 [MainThread] - [END D1] MetricFlowQueryParser.parse_and_validate_query() [duration=0.00 s]
+2026-12-03 00:25:40,080 INFO metricflow_engine.py:615 [MainThread] - Building dataflow plan (dataflow_plan_optimizations={SOURCE_SCAN})
+2026-12-03 00:25:40,082 INFO metricflow_engine.py:643 [MainThread] - Building execution plan
+2026-12-03 00:25:40,083 INFO dataflow_to_sql.py:114 [MainThread] - Using option set for SQL generation:
+  optimization_level: O5
+  option_set:
+    SqlGenerationOptionSet(
+      optimizers=(
+        <metricflow.sql.optimizer.column_pruning.column_pruner.SqlColumnPrunerOptimizer object at 0x000001FE3E75DB20>,
+        <metricflow.sql.optimizer.rewriting_sub_query_reducer.SqlRewritingSubQueryReducer object at 0x000001FE3E75E570>,
+        <metricflow.sql.optimizer.table_alias_simplifier.SqlTableAliasSimplifier object at 0x000001FE3E75D4F0>,
+      ),
+      allow_cte=True,
+    )
+2026-12-03 00:25:40,088 INFO performance_helpers.py:92 [MainThread] - [END D0] Explain Request [duration=0.01 s]
+2026-12-03 00:25:40,089 INFO adapter_backed_client.py:240 [MainThread] - Running dry run
+  statement:
+    SELECT
+      metric_time__day
+      , CAST(at_risk_customers AS DOUBLE) / CAST(NULLIF(customers, 0) AS DOUBLE) AS at_risk_rate
+    FROM (
+      SELECT
+        metric_time__day
+        , SUM(__at_risk_customers) AS at_risk_customers
+        , SUM(__customers) AS customers
+      FROM (
+        SELECT
+          DATE_TRUNC('day', onboarding_date) AS metric_time__day
+          , 1 AS __customers
+          , case when is_at_risk then 1 else 0 end AS __at_risk_customers
+        FROM "databank"."main"."mart_customer_360" customers_src_10000
+      ) subq_3
+      GROUP BY
+        metric_time__day
+    ) subq_5
+  param_dict: {}
+2026-12-03 00:25:40,099 INFO adapter_backed_client.py:288 [MainThread] - Finished running the dry run (runtime=0.01s)
+2026-12-03 00:25:40,099 INFO performance_helpers.py:60 [MainThread] - [START D0] Explain Request
+2026-12-03 00:25:40,099 INFO performance_helpers.py:60 [MainThread] - [START D1] MetricFlowQueryParser.parse_and_validate_query()
+2026-12-03 00:25:40,100 INFO performance_helpers.py:60 [MainThread] - [START D2] MetricFlowQueryResolver.resolve_query()
+2026-12-03 00:25:40,101 INFO performance_helpers.py:60 [MainThread] - [START D3] WhereFilterSpecResolver.resolve_lookup()
+2026-12-03 00:25:40,102 INFO performance_helpers.py:92 [MainThread] - [END D3] WhereFilterSpecResolver.resolve_lookup() [duration=0.00 s]
+2026-12-03 00:25:40,102 INFO performance_helpers.py:92 [MainThread] - [END D2] MetricFlowQueryResolver.resolve_query() [duration=0.00 s]
+2026-12-03 00:25:40,102 INFO performance_helpers.py:92 [MainThread] - [END D1] MetricFlowQueryParser.parse_and_validate_query() [duration=0.00 s]
+2026-12-03 00:25:40,102 INFO metricflow_engine.py:615 [MainThread] - Building dataflow plan (dataflow_plan_optimizations={SOURCE_SCAN})
+2026-12-03 00:25:40,106 INFO metricflow_engine.py:643 [MainThread] - Building execution plan
+2026-12-03 00:25:40,106 INFO dataflow_to_sql.py:114 [MainThread] - Using option set for SQL generation:
+  optimization_level: O5
+  option_set:
+    SqlGenerationOptionSet(
+      optimizers=(
+        <metricflow.sql.optimizer.column_pruning.column_pruner.SqlColumnPrunerOptimizer object at 0x000001FE3F8D20D0>,
+        <metricflow.sql.optimizer.rewriting_sub_query_reducer.SqlRewritingSubQueryReducer object at 0x000001FE3F8D96D0>,
+        <metricflow.sql.optimizer.table_alias_simplifier.SqlTableAliasSimplifier object at 0x000001FE3F8D8D70>,
+      ),
+      allow_cte=True,
+    )
+2026-12-03 00:25:40,112 INFO performance_helpers.py:92 [MainThread] - [END D0] Explain Request [duration=0.01 s]
+2026-12-03 00:25:40,113 INFO adapter_backed_client.py:240 [MainThread] - Running dry run
+  statement:
+    SELECT
+      metric_time__day
+      , SUM(__high_value_at_risk_customers) AS high_value_at_risk_customers
+    FROM (
+      SELECT
+        DATE_TRUNC('day', onboarding_date) AS metric_time__day
+        , case when is_high_value_at_risk then 1 else 0 end AS __high_value_at_risk_customers
+      FROM "databank"."main"."mart_customer_360" customers_src_10000
+    ) subq_3
+    GROUP BY
+      metric_time__day
+  param_dict: {}
+2026-12-03 00:25:40,124 INFO adapter_backed_client.py:288 [MainThread] - Finished running the dry run (runtime=0.01s)
+2026-12-03 00:25:40,125 INFO performance_helpers.py:60 [MainThread] - [START D0] Explain Request
+2026-12-03 00:25:40,125 INFO performance_helpers.py:60 [MainThread] - [START D1] MetricFlowQueryParser.parse_and_validate_query()
+2026-12-03 00:25:40,125 INFO performance_helpers.py:60 [MainThread] - [START D2] MetricFlowQueryResolver.resolve_query()
+2026-12-03 00:25:40,127 INFO performance_helpers.py:60 [MainThread] - [START D3] WhereFilterSpecResolver.resolve_lookup()
+2026-12-03 00:25:40,127 INFO performance_helpers.py:92 [MainThread] - [END D3] WhereFilterSpecResolver.resolve_lookup() [duration=0.00 s]
+2026-12-03 00:25:40,127 INFO performance_helpers.py:92 [MainThread] - [END D2] MetricFlowQueryResolver.resolve_query() [duration=0.00 s]
+2026-12-03 00:25:40,127 INFO performance_helpers.py:92 [MainThread] - [END D1] MetricFlowQueryParser.parse_and_validate_query() [duration=0.00 s]
+2026-12-03 00:25:40,128 INFO metricflow_engine.py:615 [MainThread] - Building dataflow plan (dataflow_plan_optimizations={SOURCE_SCAN})
+2026-12-03 00:25:40,130 INFO metricflow_engine.py:643 [MainThread] - Building execution plan
+2026-12-03 00:25:40,130 INFO dataflow_to_sql.py:114 [MainThread] - Using option set for SQL generation:
+  optimization_level: O5
+  option_set:
+    SqlGenerationOptionSet(
+      optimizers=(
+        <metricflow.sql.optimizer.column_pruning.column_pruner.SqlColumnPrunerOptimizer object at 0x000001FE3F8B2DF0>,
+        <metricflow.sql.optimizer.rewriting_sub_query_reducer.SqlRewritingSubQueryReducer object at 0x000001FE3F8D8CD0>,
+        <metricflow.sql.optimizer.table_alias_simplifier.SqlTableAliasSimplifier object at 0x000001FE3F8E4B90>,
+      ),
+      allow_cte=True,
+    )
+2026-12-03 00:25:40,135 INFO performance_helpers.py:92 [MainThread] - [END D0] Explain Request [duration=0.01 s]
+2026-12-03 00:25:40,136 INFO adapter_backed_client.py:240 [MainThread] - Running dry run
+  statement:
+    SELECT
+      DATE_TRUNC('day', onboarding_date) AS metric_time__day
+      , SUM(open_complaints) AS open_complaints
+    FROM "databank"."main"."mart_customer_360" customers_src_10000
+    GROUP BY
+      DATE_TRUNC('day', onboarding_date)
+  param_dict: {}
+2026-12-03 00:25:40,146 INFO adapter_backed_client.py:288 [MainThread] - Finished running the dry run (runtime=0.01s)
+2026-12-03 00:25:40,146 INFO performance_helpers.py:60 [MainThread] - [START D0] Explain Request
+2026-12-03 00:25:40,146 INFO performance_helpers.py:60 [MainThread] - [START D1] MetricFlowQueryParser.parse_and_validate_query()
+2026-12-03 00:25:40,146 INFO performance_helpers.py:60 [MainThread] - [START D2] MetricFlowQueryResolver.resolve_query()
+2026-12-03 00:25:40,148 INFO performance_helpers.py:60 [MainThread] - [START D3] WhereFilterSpecResolver.resolve_lookup()
+2026-12-03 00:25:40,149 INFO performance_helpers.py:92 [MainThread] - [END D3] WhereFilterSpecResolver.resolve_lookup() [duration=0.00 s]
+2026-12-03 00:25:40,149 INFO performance_helpers.py:92 [MainThread] - [END D2] MetricFlowQueryResolver.resolve_query() [duration=0.00 s]
+2026-12-03 00:25:40,149 INFO performance_helpers.py:92 [MainThread] - [END D1] MetricFlowQueryParser.parse_and_validate_query() [duration=0.00 s]
+2026-12-03 00:25:40,149 INFO metricflow_engine.py:615 [MainThread] - Building dataflow plan (dataflow_plan_optimizations={SOURCE_SCAN})
+2026-12-03 00:25:40,151 INFO metricflow_engine.py:643 [MainThread] - Building execution plan
+2026-12-03 00:25:40,151 INFO dataflow_to_sql.py:114 [MainThread] - Using option set for SQL generation:
+  optimization_level: O5
+  option_set:
+    SqlGenerationOptionSet(
+      optimizers=(
+        <metricflow.sql.optimizer.column_pruning.column_pruner.SqlColumnPrunerOptimizer object at 0x000001FE3E543020>,
+        <metricflow.sql.optimizer.rewriting_sub_query_reducer.SqlRewritingSubQueryReducer object at 0x000001FE3E542A80>,
+        <metricflow.sql.optimizer.table_alias_simplifier.SqlTableAliasSimplifier object at 0x000001FE3E542C30>,
+      ),
+      allow_cte=True,
+    )
+2026-12-03 00:25:40,157 INFO performance_helpers.py:92 [MainThread] - [END D0] Explain Request [duration=0.01 s]
+2026-12-03 00:25:40,158 INFO adapter_backed_client.py:240 [MainThread] - Running dry run
+  statement:
+    SELECT
+      metric_time__day
+      , SUM(__cross_sell_eligible_customers) AS cross_sell_eligible_customers
+    FROM (
+      SELECT
+        DATE_TRUNC('day', onboarding_date) AS metric_time__day
+        , case when is_cross_sell_eligible then 1 else 0 end AS __cross_sell_eligible_customers
+      FROM "databank"."main"."mart_customer_360" customers_src_10000
+    ) subq_3
+    GROUP BY
+      metric_time__day
+  param_dict: {}
+2026-12-03 00:25:40,167 INFO adapter_backed_client.py:288 [MainThread] - Finished running the dry run (runtime=0.01s)
+2026-12-03 00:25:40,168 INFO performance_helpers.py:60 [MainThread] - [START D0] Explain Request
+2026-12-03 00:25:40,168 INFO performance_helpers.py:60 [MainThread] - [START D1] MetricFlowQueryParser.parse_and_validate_query()
+2026-12-03 00:25:40,168 INFO performance_helpers.py:60 [MainThread] - [START D2] MetricFlowQueryResolver.resolve_query()
+2026-12-03 00:25:40,171 INFO performance_helpers.py:60 [MainThread] - [START D3] WhereFilterSpecResolver.resolve_lookup()
+2026-12-03 00:25:40,172 INFO performance_helpers.py:92 [MainThread] - [END D3] WhereFilterSpecResolver.resolve_lookup() [duration=0.00 s]
+2026-12-03 00:25:40,172 INFO performance_helpers.py:92 [MainThread] - [END D2] MetricFlowQueryResolver.resolve_query() [duration=0.00 s]
+2026-12-03 00:25:40,173 INFO performance_helpers.py:92 [MainThread] - [END D1] MetricFlowQueryParser.parse_and_validate_query() [duration=0.00 s]
+2026-12-03 00:25:40,173 INFO metricflow_engine.py:615 [MainThread] - Building dataflow plan (dataflow_plan_optimizations={SOURCE_SCAN})
+2026-12-03 00:25:40,176 INFO metricflow_engine.py:643 [MainThread] - Building execution plan
+2026-12-03 00:25:40,176 INFO dataflow_to_sql.py:114 [MainThread] - Using option set for SQL generation:
+  optimization_level: O5
+  option_set:
+    SqlGenerationOptionSet(
+      optimizers=(
+        <metricflow.sql.optimizer.column_pruning.column_pruner.SqlColumnPrunerOptimizer object at 0x000001FE3E50BD50>,
+        <metricflow.sql.optimizer.rewriting_sub_query_reducer.SqlRewritingSubQueryReducer object at 0x000001FE3E52A6D0>,
+        <metricflow.sql.optimizer.table_alias_simplifier.SqlTableAliasSimplifier object at 0x000001FE3E52AAD0>,
+      ),
+      allow_cte=True,
+    )
+2026-12-03 00:25:40,182 INFO performance_helpers.py:92 [MainThread] - [END D0] Explain Request [duration=0.01 s]
+2026-12-03 00:25:40,182 INFO adapter_backed_client.py:240 [MainThread] - Running dry run
+  statement:
+    SELECT
+      DATE_TRUNC('day', onboarding_date) AS metric_time__day
+      , SUM(offers_received) AS offers_received
+    FROM "databank"."main"."mart_customer_360" customers_src_10000
+    GROUP BY
+      DATE_TRUNC('day', onboarding_date)
+  param_dict: {}
+2026-12-03 00:25:40,191 INFO adapter_backed_client.py:288 [MainThread] - Finished running the dry run (runtime=0.01s)
+2026-12-03 00:25:40,191 INFO performance_helpers.py:60 [MainThread] - [START D0] Explain Request
+2026-12-03 00:25:40,191 INFO performance_helpers.py:60 [MainThread] - [START D1] MetricFlowQueryParser.parse_and_validate_query()
+2026-12-03 00:25:40,191 INFO performance_helpers.py:60 [MainThread] - [START D2] MetricFlowQueryResolver.resolve_query()
+2026-12-03 00:25:40,193 INFO performance_helpers.py:60 [MainThread] - [START D3] WhereFilterSpecResolver.resolve_lookup()
+2026-12-03 00:25:40,193 INFO performance_helpers.py:92 [MainThread] - [END D3] WhereFilterSpecResolver.resolve_lookup() [duration=0.00 s]
+2026-12-03 00:25:40,193 INFO performance_helpers.py:92 [MainThread] - [END D2] MetricFlowQueryResolver.resolve_query() [duration=0.00 s]
+2026-12-03 00:25:40,194 INFO performance_helpers.py:92 [MainThread] - [END D1] MetricFlowQueryParser.parse_and_validate_query() [duration=0.00 s]
+2026-12-03 00:25:40,194 INFO metricflow_engine.py:615 [MainThread] - Building dataflow plan (dataflow_plan_optimizations={SOURCE_SCAN})
+2026-12-03 00:25:40,196 INFO metricflow_engine.py:643 [MainThread] - Building execution plan
+2026-12-03 00:25:40,196 INFO dataflow_to_sql.py:114 [MainThread] - Using option set for SQL generation:
+  optimization_level: O5
+  option_set:
+    SqlGenerationOptionSet(
+      optimizers=(
+        <metricflow.sql.optimizer.column_pruning.column_pruner.SqlColumnPrunerOptimizer object at 0x000001FE3F911C50>,
+        <metricflow.sql.optimizer.rewriting_sub_query_reducer.SqlRewritingSubQueryReducer object at 0x000001FE3F9105D0>,
+        <metricflow.sql.optimizer.table_alias_simplifier.SqlTableAliasSimplifier object at 0x000001FE3F910A50>,
+      ),
+      allow_cte=True,
+    )
+2026-12-03 00:25:40,201 INFO performance_helpers.py:92 [MainThread] - [END D0] Explain Request [duration=0.01 s]
+2026-12-03 00:25:40,201 INFO adapter_backed_client.py:240 [MainThread] - Running dry run
+  statement:
+    SELECT
+      DATE_TRUNC('day', onboarding_date) AS metric_time__day
+      , SUM(offers_accepted) AS offers_accepted
+    FROM "databank"."main"."mart_customer_360" customers_src_10000
+    GROUP BY
+      DATE_TRUNC('day', onboarding_date)
+  param_dict: {}
+2026-12-03 00:25:40,209 INFO adapter_backed_client.py:288 [MainThread] - Finished running the dry run (runtime=0.01s)
+2026-12-03 00:25:40,209 INFO performance_helpers.py:60 [MainThread] - [START D0] Explain Request
+2026-12-03 00:25:40,210 INFO performance_helpers.py:60 [MainThread] - [START D1] MetricFlowQueryParser.parse_and_validate_query()
+2026-12-03 00:25:40,210 INFO performance_helpers.py:60 [MainThread] - [START D2] MetricFlowQueryResolver.resolve_query()
+2026-12-03 00:25:40,211 INFO performance_helpers.py:60 [MainThread] - [START D3] WhereFilterSpecResolver.resolve_lookup()
+2026-12-03 00:25:40,211 INFO performance_helpers.py:92 [MainThread] - [END D3] WhereFilterSpecResolver.resolve_lookup() [duration=0.00 s]
+2026-12-03 00:25:40,211 INFO performance_helpers.py:92 [MainThread] - [END D2] MetricFlowQueryResolver.resolve_query() [duration=0.00 s]
+2026-12-03 00:25:40,212 INFO performance_helpers.py:92 [MainThread] - [END D1] MetricFlowQueryParser.parse_and_validate_query() [duration=0.00 s]
+2026-12-03 00:25:40,212 INFO metricflow_engine.py:615 [MainThread] - Building dataflow plan (dataflow_plan_optimizations={SOURCE_SCAN})
+2026-12-03 00:25:40,213 INFO metricflow_engine.py:643 [MainThread] - Building execution plan
+2026-12-03 00:25:40,214 INFO dataflow_to_sql.py:114 [MainThread] - Using option set for SQL generation:
+  optimization_level: O5
+  option_set:
+    SqlGenerationOptionSet(
+      optimizers=(
+        <metricflow.sql.optimizer.column_pruning.column_pruner.SqlColumnPrunerOptimizer object at 0x000001FE3F90B3F0>,
+        <metricflow.sql.optimizer.rewriting_sub_query_reducer.SqlRewritingSubQueryReducer object at 0x000001FE3F90B540>,
+        <metricflow.sql.optimizer.table_alias_simplifier.SqlTableAliasSimplifier object at 0x000001FE3F9095C0>,
+      ),
+      allow_cte=True,
+    )
+2026-12-03 00:25:40,219 INFO performance_helpers.py:92 [MainThread] - [END D0] Explain Request [duration=0.01 s]
+2026-12-03 00:25:40,220 INFO adapter_backed_client.py:240 [MainThread] - Running dry run
+  statement:
+    SELECT
+      metric_time__day
+      , CAST(offers_accepted AS DOUBLE) / CAST(NULLIF(offers_received, 0) AS DOUBLE) AS offer_conversion_rate
+    FROM (
+      SELECT
+        DATE_TRUNC('day', onboarding_date) AS metric_time__day
+        , SUM(offers_accepted) AS offers_accepted
+        , SUM(offers_received) AS offers_received
+      FROM "databank"."main"."mart_customer_360" customers_src_10000
+      GROUP BY
+        DATE_TRUNC('day', onboarding_date)
+    ) subq_5
+  param_dict: {}
+2026-12-03 00:25:40,229 INFO adapter_backed_client.py:288 [MainThread] - Finished running the dry run (runtime=0.01s)
+2026-12-03 00:25:40,229 INFO performance_helpers.py:60 [MainThread] - [START D0] Explain Request
+2026-12-03 00:25:40,229 INFO performance_helpers.py:60 [MainThread] - [START D1] MetricFlowQueryParser.parse_and_validate_query()
+2026-12-03 00:25:40,229 INFO performance_helpers.py:60 [MainThread] - [START D2] MetricFlowQueryResolver.resolve_query()
+2026-12-03 00:25:40,232 INFO performance_helpers.py:60 [MainThread] - [START D3] WhereFilterSpecResolver.resolve_lookup()
+2026-12-03 00:25:40,232 INFO performance_helpers.py:92 [MainThread] - [END D3] WhereFilterSpecResolver.resolve_lookup() [duration=0.00 s]
+2026-12-03 00:25:40,232 INFO performance_helpers.py:92 [MainThread] - [END D2] MetricFlowQueryResolver.resolve_query() [duration=0.00 s]
+2026-12-03 00:25:40,233 INFO performance_helpers.py:92 [MainThread] - [END D1] MetricFlowQueryParser.parse_and_validate_query() [duration=0.00 s]
+2026-12-03 00:25:40,233 INFO metricflow_engine.py:615 [MainThread] - Building dataflow plan (dataflow_plan_optimizations={SOURCE_SCAN})
+2026-12-03 00:25:40,235 INFO metricflow_engine.py:643 [MainThread] - Building execution plan
+2026-12-03 00:25:40,235 INFO dataflow_to_sql.py:114 [MainThread] - Using option set for SQL generation:
+  optimization_level: O5
+  option_set:
+    SqlGenerationOptionSet(
+      optimizers=(
+        <metricflow.sql.optimizer.column_pruning.column_pruner.SqlColumnPrunerOptimizer object at 0x000001FE3F90BE00>,
+        <metricflow.sql.optimizer.rewriting_sub_query_reducer.SqlRewritingSubQueryReducer object at 0x000001FE3F90ADD0>,
+        <metricflow.sql.optimizer.table_alias_simplifier.SqlTableAliasSimplifier object at 0x000001FE3F90B2A0>,
+      ),
+      allow_cte=True,
+    )
+2026-12-03 00:25:40,242 INFO performance_helpers.py:92 [MainThread] - [END D0] Explain Request [duration=0.01 s]
+2026-12-03 00:25:40,242 INFO adapter_backed_client.py:240 [MainThread] - Running dry run
+  statement:
+    SELECT
+      DATE_TRUNC('day', onboarding_date) AS metric_time__day
+      , SUM(open_potential_value_xof) AS open_potential_value_xof
+    FROM "databank"."main"."mart_customer_360" customers_src_10000
+    GROUP BY
+      DATE_TRUNC('day', onboarding_date)
+  param_dict: {}
+2026-12-03 00:25:40,249 INFO adapter_backed_client.py:288 [MainThread] - Finished running the dry run (runtime=0.01s)
+2026-12-03 00:26:43,378 INFO cli_configuration.py:157 [MainThread] - Set up MF CLI logging
+  root_logger_level: INFO
+  root_logger_handlers:
+    [
+      <StreamHandler <stderr> (CRITICAL)>,
+      <TimedRotatingFileHandler C:\Banking_project\dbt_project\logs\metricflow.log (INFO)>,
+    ]
+  previous_root_logger_level: WARNING
+  previous_root_logger_handlers: (<StreamHandler <stderr> (NOTSET)>,)
+  log_format: %(asctime)s %(levelname)s %(filename)s:%(lineno)d [%(threadName)s] - %(message)s
+2026-12-03 00:26:43,395 INFO graph_builder.py:87 [MainThread] - Generated semantic graph. (node_count=57, edge_count=83, duration=0.00 s)
+2026-12-03 00:26:43,400 INFO performance_helpers.py:60 [MainThread] - [START D0] cache_output_data_sets for 5 nodes
+2026-12-03 00:26:43,403 INFO performance_helpers.py:92 [MainThread] - [END D0] cache_output_data_sets for 5 nodes [duration=0.00 s]
+2026-12-03 00:26:43,404 INFO metricflow_engine.py:523 [MainThread] - Starting query request
+  mf_request:
+    MetricFlowQueryRequest(
+      request_id=MetricFlowRequestId(mf_rid='k7ebkv1f'),
+      metric_names=['customers', 'active_customers', 'at_risk_customers', 'high_value_at_risk_customers'],
+      min_max_only=False,
+      apply_group_by=True,
+      sql_optimization_level=O5,
+      dataflow_plan_optimizations={SOURCE_SCAN},
+      query_type=METRIC,
+      output_column_order_mode=LEGACY_TYPE_GROUPED,
+    )
+2026-12-03 00:26:43,407 INFO performance_helpers.py:60 [MainThread] - [START D0] MetricFlowQueryParser.parse_and_validate_query()
+2026-12-03 00:26:43,407 INFO performance_helpers.py:60 [MainThread] - [START D1] MetricFlowQueryResolver.resolve_query()
+2026-12-03 00:26:43,408 INFO performance_helpers.py:60 [MainThread] - [START D2] WhereFilterSpecResolver.resolve_lookup()
+2026-12-03 00:26:43,408 INFO performance_helpers.py:92 [MainThread] - [END D2] WhereFilterSpecResolver.resolve_lookup() [duration=0.00 s]
+2026-12-03 00:26:43,409 INFO performance_helpers.py:92 [MainThread] - [END D1] MetricFlowQueryResolver.resolve_query() [duration=0.00 s]
+2026-12-03 00:26:43,409 INFO performance_helpers.py:92 [MainThread] - [END D0] MetricFlowQueryParser.parse_and_validate_query() [duration=0.00 s]
+2026-12-03 00:26:43,409 INFO metricflow_engine.py:615 [MainThread] - Building dataflow plan (dataflow_plan_optimizations={SOURCE_SCAN})
+2026-12-03 00:26:43,419 INFO metricflow_engine.py:643 [MainThread] - Building execution plan
+2026-12-03 00:26:43,419 INFO dataflow_to_sql.py:114 [MainThread] - Using option set for SQL generation:
+  optimization_level: O5
+  option_set:
+    SqlGenerationOptionSet(
+      optimizers=(
+        <metricflow.sql.optimizer.column_pruning.column_pruner.SqlColumnPrunerOptimizer object at 0x0000024A413A3A10>,
+        <metricflow.sql.optimizer.rewriting_sub_query_reducer.SqlRewritingSubQueryReducer object at 0x0000024A413A3E00>,
+        <metricflow.sql.optimizer.table_alias_simplifier.SqlTableAliasSimplifier object at 0x0000024A413A3CB0>,
+      ),
+      allow_cte=True,
+    )
+2026-12-03 00:26:43,427 INFO adapter_backed_client.py:170 [MainThread] - Running query() statement
+  statement:
+    -- Read Elements From Semantic Model 'customers'
+    -- Metric Time Dimension 'onboarding_date'
+    -- Select: ['__customers', '__active_customers', '__at_risk_customers', '__high_value_at_risk_customers']
+    -- Select: ['__customers', '__active_customers', '__at_risk_customers', '__high_value_at_risk_customers']
+    -- Aggregate Inputs for Simple Metrics
+    -- Compute Metrics via Expressions
+    -- Write to DataTable
+    SELECT
+      SUM(1) AS customers
+      , SUM(case when is_active then 1 else 0 end) AS active_customers
+      , SUM(case when is_at_risk then 1 else 0 end) AS at_risk_customers
+      , SUM(case when is_high_value_at_risk then 1 else 0 end) AS high_value_at_risk_customers
+    FROM "databank"."main"."mart_customer_360" customers_src_10000
+  param_dict: {}
+2026-12-03 00:26:43,444 INFO adapter_backed_client.py:176 [MainThread] - query() returned from dbt Adapter with response OK
+2026-12-03 00:26:43,446 INFO adapter_backed_client.py:186 [MainThread] - Finished running query() (runtime=0.02s, returned_row_count=1)
+2026-12-03 00:26:43,446 INFO metricflow_engine.py:543 [MainThread] - Finished query request (request_id=MetricFlowRequestId(mf_rid='k7ebkv1f'))

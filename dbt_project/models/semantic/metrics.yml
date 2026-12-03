@@ -1,0 +1,144 @@
+metrics:
+
+  # --- Portefeuille
+  - name: customers
+    label: Clients
+    description: "Nombre de clients."
+    type: simple
+    type_params:
+      measure: customers_count
+
+  - name: active_customers
+    label: Clients actifs
+    description: "Au moins un compte ouvert et 3 transactions ou plus sur 90 jours."
+    type: simple
+    type_params:
+      measure: active_customers_count
+
+  - name: active_customer_rate
+    label: Taux de clients actifs
+    type: ratio
+    type_params:
+      numerator: active_customers
+      denominator: customers
+
+  - name: high_value_customers
+    label: Clients haute valeur
+    description: "Encours total dans les 20 % les plus élevés."
+    type: simple
+    type_params:
+      measure: high_value_customers_count
+
+  - name: total_balance_xof
+    label: Encours total (XOF)
+    description: "Somme des soldes des comptes ouverts."
+    type: simple
+    type_params:
+      measure: total_balance
+
+  - name: products_held
+    label: Produits détenus
+    type: simple
+    type_params:
+      measure: products_held_total
+
+  - name: avg_products_per_customer
+    label: Produits par client
+    type: ratio
+    type_params:
+      numerator: products_held
+      denominator: customers
+
+  # --- Engagement
+  - name: digitally_engaged_customers
+    label: Clients engagés sur le digital
+    description: "3 transactions digitales ou plus sur 90 jours."
+    type: simple
+    type_params:
+      measure: digitally_engaged_count
+
+  - name: digital_engagement_rate
+    label: Taux d'engagement digital
+    type: ratio
+    type_params:
+      numerator: digitally_engaged_customers
+      denominator: customers
+
+  - name: transactions_90d
+    label: Transactions sur 90 jours
+    type: simple
+    type_params:
+      measure: txn_90d_total
+
+  - name: digital_transactions_90d
+    label: Transactions digitales sur 90 jours
+    type: simple
+    type_params:
+      measure: digital_txn_90d_total
+
+  - name: digital_transaction_share
+    label: Part digitale des transactions
+    type: ratio
+    type_params:
+      numerator: digital_transactions_90d
+      denominator: transactions_90d
+
+  # --- Risque
+  - name: at_risk_customers
+    label: Clients à risque
+    description: "Baisse d'activité, plainte ouverte ou interaction négative sur 90 jours."
+    type: simple
+    type_params:
+      measure: at_risk_customers_count
+
+  - name: at_risk_rate
+    label: Taux de clients à risque
+    type: ratio
+    type_params:
+      numerator: at_risk_customers
+      denominator: customers
+
+  - name: high_value_at_risk_customers
+    label: Clients haute valeur à risque
+    type: simple
+    type_params:
+      measure: high_value_at_risk_count
+
+  - name: open_complaints
+    label: Plaintes ouvertes
+    type: simple
+    type_params:
+      measure: open_complaints_total
+
+  # --- Cross-sell et offres
+  - name: cross_sell_eligible_customers
+    label: Clients éligibles au cross-sell
+    description: "Consentement marketing, compte ouvert, aucun retard, aucune plainte ouverte, et un écart de produit."
+    type: simple
+    type_params:
+      measure: cross_sell_eligible_count
+
+  - name: offers_received
+    label: Offres reçues
+    type: simple
+    type_params:
+      measure: offers_received_total
+
+  - name: offers_accepted
+    label: Offres acceptées
+    type: simple
+    type_params:
+      measure: offers_accepted_total
+
+  - name: offer_conversion_rate
+    label: Taux de conversion des offres
+    type: ratio
+    type_params:
+      numerator: offers_accepted
+      denominator: offers_received
+
+  - name: open_potential_value_xof
+    label: Valeur potentielle non acceptée (XOF)
+    type: simple
+    type_params:
+      measure: open_potential_value_total

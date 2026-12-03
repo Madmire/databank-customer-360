@@ -25304,3 +25304,966 @@ select
 [0m16:30:12.997058 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002BFAD179B50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002BFAD186990>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002BFAD1860A0>]}
 [0m16:30:12.997433 [debug] [MainThread]: Flushing usage events
 [0m16:30:13.728892 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m18:59:22.398786 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000271A880F770>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000271A64807D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000271AB1F7890>]}
+
+
+============================== 18:59:22.420221 | 5f546823-3355-44a4-a861-1dd8c827bd3e ==============================
+[0m18:59:22.420221 [info ] [MainThread]: Running with dbt=1.12.7
+[0m18:59:22.420946 [debug] [MainThread]: running dbt with arguments {'maximum_seed_size_mib': '1', 'no_print': 'None', 'version_check': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'static_parser': 'True', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': '.', 'indirect_selection': 'eager', 'hints_enabled': 'True', 'invocation_command': 'dbt parse --profiles-dir .', 'use_experimental_parser': 'False', 'use_colors': 'True', 'log_path': 'C:\\Banking_project\\dbt_project\\logs'}
+[0m18:59:22.984181 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '5f546823-3355-44a4-a861-1dd8c827bd3e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000271AB422FD0>]}
+[0m18:59:23.070664 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '5f546823-3355-44a4-a861-1dd8c827bd3e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000271AB1C4490>]}
+[0m18:59:23.074975 [info ] [MainThread]: Registered adapter: duckdb=1.11.1
+[0m18:59:23.548287 [debug] [MainThread]: checksum: 20b1f96241d2ad7900c9e727909c41b23547f903463827894396729303044eda, vars: {}, profile: databank, target: dev, version: 1.12.7
+[0m18:59:26.009349 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 2 files added, 0 files changed.
+[0m18:59:26.010560 [debug] [MainThread]: Partial parsing: added file: databank://models\semantic\metrics.yml
+[0m18:59:26.011047 [debug] [MainThread]: Partial parsing: added file: databank://models\semantic\semantic_models.yml
+[0m18:59:26.265214 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Parsing Error
+  The semantic layer requires a time spine model with granularity DAY or smaller in the project, but none was found. Guidance on creating this model can be found on our docs site (https://docs.getdbt.com/docs/build/metricflow-time-spine).
+[0m18:59:26.266281 [debug] [MainThread]: Command `dbt parse` failed at 18:59:26.266143 after 4.13 seconds
+[0m18:59:26.266718 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000271ABB44A50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000271ABB44B50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000271AC0BE4E0>]}
+[0m18:59:26.267125 [debug] [MainThread]: Flushing usage events
+[0m18:59:27.060773 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m00:08:25.194300 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000021DD2B1F770>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000021DD07107D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000021DD5517890>]}
+
+
+============================== 00:08:25.221407 | 996a0369-2edb-4326-8bd8-3f3f43f6b337 ==============================
+[0m00:08:25.221407 [info ] [MainThread]: Running with dbt=1.12.7
+[0m00:08:25.222237 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'target_path': 'None', 'maximum_seed_size_mib': '1', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': '.', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'invocation_command': 'dbt parse --profiles-dir .', 'hints_enabled': 'True', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'use_colors': 'True', 'log_path': 'C:\\Banking_project\\dbt_project\\logs'}
+[0m00:08:25.890072 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '996a0369-2edb-4326-8bd8-3f3f43f6b337', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000021DD5782FD0>]}
+[0m00:08:25.982370 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '996a0369-2edb-4326-8bd8-3f3f43f6b337', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000021DD54E4490>]}
+[0m00:08:26.003292 [info ] [MainThread]: Registered adapter: duckdb=1.11.1
+[0m00:08:26.643056 [debug] [MainThread]: checksum: 20b1f96241d2ad7900c9e727909c41b23547f903463827894396729303044eda, vars: {}, profile: databank, target: dev, version: 1.12.7
+[0m00:08:28.821429 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 2 files added, 0 files changed.
+[0m00:08:28.822836 [debug] [MainThread]: Partial parsing: added file: databank://models\semantic\metrics.yml
+[0m00:08:28.823440 [debug] [MainThread]: Partial parsing: added file: databank://models\semantic\semantic_models.yml
+[0m00:08:29.092503 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Parsing Error
+  The semantic layer requires a time spine model with granularity DAY or smaller in the project, but none was found. Guidance on creating this model can be found on our docs site (https://docs.getdbt.com/docs/build/metricflow-time-spine).
+[0m00:08:29.093686 [debug] [MainThread]: Command `dbt parse` failed at 00:08:29.093509 after 4.19 seconds
+[0m00:08:29.094173 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000021DD5E44A50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000021DD5E44B50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000021DD63C24E0>]}
+[0m00:08:29.094673 [debug] [MainThread]: Flushing usage events
+[0m00:08:30.036838 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m00:12:24.014592 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000028ED149F770>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000028ECF0907D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000028ED3E9B890>]}
+
+
+============================== 00:12:24.024946 | 5480834a-5a77-44bf-bb71-58d647617f78 ==============================
+[0m00:12:24.024946 [info ] [MainThread]: Running with dbt=1.12.7
+[0m00:12:24.025592 [debug] [MainThread]: running dbt with arguments {'maximum_seed_size_mib': '1', 'no_print': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'static_parser': 'True', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'profiles_dir': '.', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'use_colors': 'True', 'hints_enabled': 'True', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'invocation_command': 'dbt parse --profiles-dir .', 'log_path': 'C:\\Banking_project\\dbt_project\\logs'}
+[0m00:12:24.402212 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '5480834a-5a77-44bf-bb71-58d647617f78', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000028ED4172FD0>]}
+[0m00:12:24.508905 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '5480834a-5a77-44bf-bb71-58d647617f78', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000028ED3E68490>]}
+[0m00:12:24.513824 [info ] [MainThread]: Registered adapter: duckdb=1.11.1
+[0m00:12:24.848299 [debug] [MainThread]: checksum: 20b1f96241d2ad7900c9e727909c41b23547f903463827894396729303044eda, vars: {}, profile: databank, target: dev, version: 1.12.7
+[0m00:12:25.270572 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 4 files added, 0 files changed.
+[0m00:12:25.271794 [debug] [MainThread]: Partial parsing: added file: databank://models\semantic\semantic_models.yml
+[0m00:12:25.272269 [debug] [MainThread]: Partial parsing: added file: databank://models\semantic\_time_spine.yml
+[0m00:12:25.273263 [debug] [MainThread]: Partial parsing: added file: databank://models\semantic\metrics.yml
+[0m00:12:25.274068 [debug] [MainThread]: Partial parsing: added file: databank://models\semantic\metricflow_time_spine.sql
+[0m00:12:26.322518 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '5480834a-5a77-44bf-bb71-58d647617f78', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000028ED4F79E50>]}
+[0m00:12:26.328569 [info ] [MainThread]: Performance info: C:\Banking_project\dbt_project\target\perf_info.json
+[0m00:12:26.586138 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Banking_project\dbt_project\target\manifest.json
+[0m00:12:26.595039 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Banking_project\dbt_project\target\semantic_manifest.json
+[0m00:12:26.661981 [debug] [MainThread]: Wrote artifact OsiDocument to C:\Banking_project\dbt_project\target\osi_document.json
+[0m00:12:26.663209 [debug] [MainThread]: Command `dbt parse` succeeded at 00:12:26.663036 after 2.89 seconds
+[0m00:12:26.663777 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000028ED448EB70>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000028ED448E990>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000028ED3DC75B0>]}
+[0m00:12:26.664201 [debug] [MainThread]: Flushing usage events
+[0m00:12:27.542212 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m00:25:06.007254 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002361694F770>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000236145407D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000236193EB9D0>]}
+
+
+============================== 00:25:06.020169 | d8d750d8-d794-4405-b428-b85403d0447a ==============================
+[0m00:25:06.020169 [info ] [MainThread]: Running with dbt=1.12.7
+[0m00:25:06.020901 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'maximum_seed_size_mib': '1', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'False', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'profiles_dir': '.', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'invocation_command': 'dbt build --select metricflow_time_spine --profiles-dir .', 'hints_enabled': 'True', 'use_colors': 'True', 'use_experimental_parser': 'False', 'indirect_selection': 'eager', 'log_path': 'C:\\Banking_project\\dbt_project\\logs'}
+[0m00:25:06.444605 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'd8d750d8-d794-4405-b428-b85403d0447a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000236196FDE00>]}
+[0m00:25:06.525017 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'd8d750d8-d794-4405-b428-b85403d0447a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000236193FDE10>]}
+[0m00:25:06.529338 [info ] [MainThread]: Registered adapter: duckdb=1.11.1
+[0m00:25:06.900483 [debug] [MainThread]: checksum: 20b1f96241d2ad7900c9e727909c41b23547f903463827894396729303044eda, vars: {}, profile: databank, target: dev, version: 1.12.7
+[0m00:25:07.231220 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m00:25:07.231639 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m00:25:07.231966 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m00:25:07.246366 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'd8d750d8-d794-4405-b428-b85403d0447a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002361A05BE50>]}
+[0m00:25:07.539047 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Banking_project\dbt_project\target\manifest.json
+[0m00:25:07.552634 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Banking_project\dbt_project\target\semantic_manifest.json
+[0m00:25:07.625977 [debug] [MainThread]: Wrote artifact OsiDocument to C:\Banking_project\dbt_project\target\osi_document.json
+[0m00:25:07.729031 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'd8d750d8-d794-4405-b428-b85403d0447a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023619CAFF20>]}
+[0m00:25:07.729570 [info ] [MainThread]: Found 30 models, 145 data tests, 2 seeds, 12 sources, 21 metrics, 628 macros, 2 semantic models
+[0m00:25:07.737181 [info ] [MainThread]: 
+[0m00:25:07.737771 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m00:25:07.738362 [info ] [MainThread]: 
+[0m00:25:07.739383 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m00:25:07.741130 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_databank'
+[0m00:25:10.783832 [debug] [ThreadPool]: Using duckdb connection "list_databank"
+[0m00:25:10.784334 [debug] [ThreadPool]: On list_databank: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "databank", "target_name": "dev", "connection_name": "list_databank"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"databank"'
+    
+  
+  
+[0m00:25:10.784736 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m00:25:11.043211 [debug] [ThreadPool]: SQL status: OK in 0.258 seconds
+[0m00:25:11.044857 [debug] [ThreadPool]: On list_databank: Close
+[0m00:25:11.045773 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_databank, now create_databank_main)
+[0m00:25:11.046388 [debug] [ThreadPool]: Creating schema "database: "databank"
+schema: "main"
+"
+[0m00:25:11.054618 [debug] [ThreadPool]: Using duckdb connection "create_databank_main"
+[0m00:25:11.055060 [debug] [ThreadPool]: On create_databank_main: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "databank", "target_name": "dev", "connection_name": "create_databank_main"} */
+
+    
+        select type from duckdb_databases()
+        where lower(database_name)='databank'
+        and type != 'duckdb'
+    
+  
+[0m00:25:11.055484 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m00:25:11.058142 [debug] [ThreadPool]: SQL status: OK in 0.003 seconds
+[0m00:25:11.059656 [debug] [ThreadPool]: Using duckdb connection "create_databank_main"
+[0m00:25:11.060074 [debug] [ThreadPool]: On create_databank_main: BEGIN
+[0m00:25:11.061118 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m00:25:11.061551 [debug] [ThreadPool]: Using duckdb connection "create_databank_main"
+[0m00:25:11.061925 [debug] [ThreadPool]: On create_databank_main: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "databank", "target_name": "dev", "connection_name": "create_databank_main"} */
+
+    
+    
+        create schema if not exists "databank"."main"
+    
+[0m00:25:11.063459 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m00:25:11.064501 [debug] [ThreadPool]: On create_databank_main: COMMIT
+[0m00:25:11.064912 [debug] [ThreadPool]: Using duckdb connection "create_databank_main"
+[0m00:25:11.065276 [debug] [ThreadPool]: On create_databank_main: COMMIT
+[0m00:25:11.065942 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m00:25:11.066338 [debug] [ThreadPool]: On create_databank_main: Close
+[0m00:25:11.075330 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_databank_main'
+[0m00:25:11.080906 [debug] [ThreadPool]: Using duckdb connection "list_databank_main"
+[0m00:25:11.081338 [debug] [ThreadPool]: On list_databank_main: BEGIN
+[0m00:25:11.081693 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m00:25:11.082458 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m00:25:11.082840 [debug] [ThreadPool]: Using duckdb connection "list_databank_main"
+[0m00:25:11.083223 [debug] [ThreadPool]: On list_databank_main: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "databank", "target_name": "dev", "connection_name": "list_databank_main"} */
+select
+      'databank' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where lower(table_schema) = 'main'
+    and lower(table_catalog) = 'databank'
+  
+[0m00:25:11.098241 [debug] [ThreadPool]: SQL status: OK in 0.014 seconds
+[0m00:25:11.100653 [debug] [ThreadPool]: On list_databank_main: ROLLBACK
+[0m00:25:11.101409 [debug] [ThreadPool]: On list_databank_main: Close
+[0m00:25:11.107406 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'd8d750d8-d794-4405-b428-b85403d0447a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002361A2E09F0>]}
+[0m00:25:11.107995 [debug] [MainThread]: Using duckdb connection "master"
+[0m00:25:11.108351 [debug] [MainThread]: On master: BEGIN
+[0m00:25:11.108695 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m00:25:11.109450 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m00:25:11.109841 [debug] [MainThread]: On master: COMMIT
+[0m00:25:11.110210 [debug] [MainThread]: Using duckdb connection "master"
+[0m00:25:11.110560 [debug] [MainThread]: On master: COMMIT
+[0m00:25:11.111180 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m00:25:11.111565 [debug] [MainThread]: On master: Close
+[0m00:25:11.138920 [debug] [Thread-1 (]: Began running node model.databank.metricflow_time_spine
+[0m00:25:11.139608 [info ] [Thread-1 (]: 1 of 1 START sql table model main.metricflow_time_spine ........................ [RUN]
+[0m00:25:11.141070 [debug] [Thread-1 (]: Acquiring new duckdb connection 'model.databank.metricflow_time_spine'
+[0m00:25:11.141570 [debug] [Thread-1 (]: Began compiling node model.databank.metricflow_time_spine
+[0m00:25:11.148380 [debug] [Thread-1 (]: Writing injected SQL for node "model.databank.metricflow_time_spine"
+[0m00:25:11.150571 [debug] [Thread-1 (]: Began executing node model.databank.metricflow_time_spine
+[0m00:25:11.152254 [debug] [Thread-1 (]: Using duckdb connection "model.databank.metricflow_time_spine"
+[0m00:25:11.152793 [debug] [Thread-1 (]: On model.databank.metricflow_time_spine: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "databank", "target_name": "dev", "node_id": "model.databank.metricflow_time_spine"} */
+select database_name, type from duckdb_databases()
+[0m00:25:11.153541 [debug] [Thread-1 (]: Opening a new connection, currently in state init
+[0m00:25:11.155623 [debug] [Thread-1 (]: SQL status: OK in 0.002 seconds
+[0m00:25:11.157728 [debug] [Thread-1 (]: Using duckdb connection "model.databank.metricflow_time_spine"
+[0m00:25:11.158473 [debug] [Thread-1 (]: On model.databank.metricflow_time_spine: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "databank", "target_name": "dev", "node_id": "model.databank.metricflow_time_spine"} */
+
+                    select table_name, constraint_type from duckdb_constraints()
+                    where lower(database_name) = lower('databank')
+                      and lower(schema_name) = lower('main')
+                      and constraint_type in ('PRIMARY KEY', 'UNIQUE', 'FOREIGN KEY')
+                    
+[0m00:25:11.170399 [debug] [Thread-1 (]: SQL status: OK in 0.011 seconds
+[0m00:25:11.251127 [debug] [Thread-1 (]: Writing runtime sql for node "model.databank.metricflow_time_spine"
+[0m00:25:11.253025 [debug] [Thread-1 (]: Using duckdb connection "model.databank.metricflow_time_spine"
+[0m00:25:11.253575 [debug] [Thread-1 (]: On model.databank.metricflow_time_spine: BEGIN
+[0m00:25:11.254351 [debug] [Thread-1 (]: SQL status: OK in 0.000 seconds
+[0m00:25:11.254808 [debug] [Thread-1 (]: Using duckdb connection "model.databank.metricflow_time_spine"
+[0m00:25:11.255203 [debug] [Thread-1 (]: On model.databank.metricflow_time_spine: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "databank", "target_name": "dev", "node_id": "model.databank.metricflow_time_spine"} */
+
+    
+
+    create  table
+      "databank"."main"."metricflow_time_spine__dbt_tmp"
+  
+    
+    as (
+      
+
+select cast(d as date) as date_day
+from generate_series(date '2015-01-01', date '2030-12-31', interval 1 day) as t(d)
+    );
+    
+  
+[0m00:25:11.264343 [debug] [Thread-1 (]: SQL status: OK in 0.009 seconds
+[0m00:25:11.270152 [debug] [Thread-1 (]: Using duckdb connection "model.databank.metricflow_time_spine"
+[0m00:25:11.270655 [debug] [Thread-1 (]: On model.databank.metricflow_time_spine: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "databank", "target_name": "dev", "node_id": "model.databank.metricflow_time_spine"} */
+alter table "databank"."main"."metricflow_time_spine__dbt_tmp" rename to "metricflow_time_spine"
+[0m00:25:11.272099 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m00:25:11.292746 [debug] [Thread-1 (]: On model.databank.metricflow_time_spine: COMMIT
+[0m00:25:11.293267 [debug] [Thread-1 (]: Using duckdb connection "model.databank.metricflow_time_spine"
+[0m00:25:11.293658 [debug] [Thread-1 (]: On model.databank.metricflow_time_spine: COMMIT
+[0m00:25:11.299320 [debug] [Thread-1 (]: SQL status: OK in 0.005 seconds
+[0m00:25:11.304767 [debug] [Thread-1 (]: Using duckdb connection "model.databank.metricflow_time_spine"
+[0m00:25:11.305223 [debug] [Thread-1 (]: On model.databank.metricflow_time_spine: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "databank", "target_name": "dev", "node_id": "model.databank.metricflow_time_spine"} */
+
+      drop table if exists "databank"."main"."metricflow_time_spine__dbt_backup" cascade
+    
+[0m00:25:11.306324 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m00:25:11.308864 [debug] [Thread-1 (]: On model.databank.metricflow_time_spine: Close
+[0m00:25:11.311718 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'd8d750d8-d794-4405-b428-b85403d0447a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002361A78C390>]}
+[0m00:25:11.312511 [info ] [Thread-1 (]: 1 of 1 OK created sql table model main.metricflow_time_spine ................... [[32mOK[0m in 0.17s]
+[0m00:25:11.313406 [debug] [Thread-1 (]: Finished running node model.databank.metricflow_time_spine
+[0m00:25:11.314834 [debug] [MainThread]: Using duckdb connection "master"
+[0m00:25:11.315219 [debug] [MainThread]: On master: BEGIN
+[0m00:25:11.315577 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m00:25:11.316309 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m00:25:11.316675 [debug] [MainThread]: On master: COMMIT
+[0m00:25:11.317016 [debug] [MainThread]: Using duckdb connection "master"
+[0m00:25:11.317354 [debug] [MainThread]: On master: COMMIT
+[0m00:25:11.317955 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m00:25:11.318328 [debug] [MainThread]: On master: Close
+[0m00:25:11.318798 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m00:25:11.319133 [debug] [MainThread]: Connection 'create_databank_main' was properly closed.
+[0m00:25:11.319452 [debug] [MainThread]: Connection 'list_databank_main' was properly closed.
+[0m00:25:11.319775 [debug] [MainThread]: Connection 'model.databank.metricflow_time_spine' was properly closed.
+[0m00:25:11.320145 [info ] [MainThread]: 
+[0m00:25:11.320599 [info ] [MainThread]: Finished running 1 table model in 0 hours 0 minutes and 3.58 seconds (3.58s).
+[0m00:25:11.321803 [debug] [MainThread]: Command end result
+[0m00:25:11.410228 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Banking_project\dbt_project\target\manifest.json
+[0m00:25:11.419241 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Banking_project\dbt_project\target\semantic_manifest.json
+[0m00:25:11.434043 [debug] [MainThread]: Wrote artifact OsiDocument to C:\Banking_project\dbt_project\target\osi_document.json
+[0m00:25:11.442401 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Banking_project\dbt_project\target\run_results.json
+[0m00:25:11.442892 [info ] [MainThread]: 
+[0m00:25:11.443502 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m00:25:11.444029 [info ] [MainThread]: 
+[0m00:25:11.444578 [info ] [MainThread]: Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+[0m00:25:11.445924 [debug] [MainThread]: Command `dbt build` succeeded at 00:25:11.445768 after 5.64 seconds
+[0m00:25:11.446454 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002361A2B7DD0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002361A2F4730>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002361A2F6410>]}
+[0m00:25:11.446889 [debug] [MainThread]: Flushing usage events
+[0m00:25:12.643147 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m00:25:36.446883 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FE3A98B4D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FE39C060D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FE3D993C50>]}
+
+
+============================== 00:25:36.459561 | 59de0197-9f8e-49f2-afdf-61f65021fb90 ==============================
+[0m00:25:36.459561 [info ] [MainThread]: Running with dbt=1.12.7
+[0m00:25:36.460167 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'maximum_seed_size_mib': '1', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'static_parser': 'True', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'profiles_dir': 'C:\\Banking_project\\dbt_project', 'send_anonymous_usage_stats': 'True', 'quiet': 'True', 'warn_error': 'None', 'partial_parse': 'True', 'indirect_selection': 'eager', 'hints_enabled': 'True', 'invocation_command': 'dbt validate-configs', 'use_experimental_parser': 'False', 'use_colors': 'True', 'log_path': 'C:\\Banking_project\\dbt_project\\logs'}
+[0m00:25:36.526126 [info ] [MainThread]: dbt version: 1.12.7
+[0m00:25:36.526614 [info ] [MainThread]: python version: 3.14.0
+[0m00:25:36.527002 [info ] [MainThread]: python path: C:\Banking_project\.venv\Scripts\python.exe
+[0m00:25:36.527364 [info ] [MainThread]: os info: Windows-11-10.0.26300-SP0
+[0m00:25:36.741703 [info ] [MainThread]: Using profiles dir at C:\Banking_project\dbt_project
+[0m00:25:36.742285 [info ] [MainThread]: Using profiles.yml file at C:\Banking_project\dbt_project\profiles.yml
+[0m00:25:36.742642 [info ] [MainThread]: Using dbt_project.yml file at C:\Banking_project\dbt_project\dbt_project.yml
+[0m00:25:36.746038 [info ] [MainThread]: adapter type: duckdb
+[0m00:25:36.746455 [info ] [MainThread]: adapter version: 1.11.1
+[0m00:25:36.904199 [info ] [MainThread]: Configuration:
+[0m00:25:36.904650 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m00:25:36.905011 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m00:25:36.905347 [info ] [MainThread]: Required dependencies:
+[0m00:25:36.905703 [debug] [MainThread]: Executing "git --help"
+[0m00:25:36.964012 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--no-lazy-fetch]\n           [--no-optional-locks] [--no-advice] [--bare] [--git-dir=<path>]\n           [--work-tree=<path>] [--namespace=<name>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone      Clone a repository into a new directory\n   init       Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add        Add file contents to the index\n   mv         Move or rename a file, a directory, or a symlink\n   restore    Restore working tree files\n   rm         Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect     Use binary search to find the commit that introduced a bug\n   diff       Show changes between commits, commit and working tree, etc\n   grep       Print lines matching a pattern\n   log        Show commit logs\n   show       Show various types of objects\n   status     Show the working tree status\n\ngrow, mark and tweak your common history\n   backfill   Download missing objects in a partial clone\n   branch     List, create, or delete branches\n   commit     Record changes to the repository\n   merge      Join two or more development histories together\n   rebase     Reapply commits on top of another base tip\n   reset      Reset current HEAD to the specified state\n   switch     Switch branches\n   tag        Create, list, delete or verify a tag object signed with GPG\n\ncollaborate (see also: git help workflows)\n   fetch      Download objects and refs from another repository\n   pull       Fetch from and integrate with another repository or a local branch\n   push       Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m00:25:36.964635 [debug] [MainThread]: STDERR: "b''"
+[0m00:25:36.965150 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m00:25:36.965509 [info ] [MainThread]: Connection:
+[0m00:25:36.965861 [info ] [MainThread]:   database: databank
+[0m00:25:36.966198 [info ] [MainThread]:   schema: main
+[0m00:25:36.966521 [info ] [MainThread]:   path: ../data/databank.duckdb
+[0m00:25:36.966847 [info ] [MainThread]:   config_options: None
+[0m00:25:36.967178 [info ] [MainThread]:   extensions: None
+[0m00:25:36.967502 [info ] [MainThread]:   settings: {}
+[0m00:25:36.967828 [info ] [MainThread]:   external_root: .
+[0m00:25:36.968160 [info ] [MainThread]:   use_credential_provider: None
+[0m00:25:36.968483 [info ] [MainThread]:   attach: None
+[0m00:25:36.968804 [info ] [MainThread]:   filesystems: None
+[0m00:25:36.969135 [info ] [MainThread]:   remote: None
+[0m00:25:36.969455 [info ] [MainThread]:   plugins: None
+[0m00:25:36.969776 [info ] [MainThread]:   disable_transactions: False
+[0m00:25:36.970296 [info ] [MainThread]: Registered adapter: duckdb=1.11.1
+[0m00:25:37.523109 [debug] [MainThread]: Acquiring new duckdb connection 'debug'
+[0m00:25:37.604586 [debug] [MainThread]: Using duckdb connection "debug"
+[0m00:25:37.605023 [debug] [MainThread]: On debug: select 1 as id
+[0m00:25:37.605384 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m00:25:37.664035 [debug] [MainThread]: SQL status: OK in 0.059 seconds
+[0m00:25:37.666051 [debug] [MainThread]: On debug: Close
+[0m00:25:37.666562 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m00:25:37.666911 [info ] [MainThread]: [32mAll checks passed![0m
+[0m00:25:37.667728 [debug] [MainThread]: Command `cli debug` succeeded at 00:25:37.667583 after 1.38 seconds
+[0m00:25:37.668117 [debug] [MainThread]: Connection 'debug' was properly closed.
+[0m00:25:37.668560 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FE3DFE2FD0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FE3E187BF0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FE3E13A9C0>]}
+[0m00:25:37.669032 [debug] [MainThread]: Flushing usage events
+[0m00:25:38.857524 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m00:25:39.155360 [debug] [MainThread]: Acquiring new duckdb connection 'MetricFlow_dry_run_request_mf_rid__z7tstubo'
+[0m00:25:39.156130 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__z7tstubo"
+[0m00:25:39.156598 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__z7tstubo: BEGIN
+[0m00:25:39.156963 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m00:25:39.157754 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m00:25:39.158164 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__z7tstubo"
+[0m00:25:39.158536 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__z7tstubo: EXPLAIN SELECT * FROM "databank"."main"."mart_customer_360"
+[0m00:25:39.171680 [debug] [MainThread]: SQL status: OK in 0.013 seconds
+[0m00:25:39.173823 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__z7tstubo: ROLLBACK
+[0m00:25:39.175091 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__z7tstubo: Close
+[0m00:25:39.176113 [debug] [MainThread]: Re-using an available connection from the pool (formerly MetricFlow_dry_run_request_mf_rid__z7tstubo, now MetricFlow_dry_run_request_mf_rid__ss75hawk)
+[0m00:25:39.176746 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__ss75hawk"
+[0m00:25:39.177356 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__ss75hawk: BEGIN
+[0m00:25:39.178362 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m00:25:39.179557 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m00:25:39.180070 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__ss75hawk"
+[0m00:25:39.180468 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__ss75hawk: EXPLAIN SELECT * FROM "databank"."main"."dim_branch"
+[0m00:25:39.181828 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m00:25:39.182639 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__ss75hawk: ROLLBACK
+[0m00:25:39.183216 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__ss75hawk: Close
+[0m00:25:39.327108 [debug] [MainThread]: Re-using an available connection from the pool (formerly MetricFlow_dry_run_request_mf_rid__ss75hawk, now MetricFlow_dry_run_request_mf_rid__k00zi2zs)
+[0m00:25:39.327690 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__k00zi2zs"
+[0m00:25:39.328098 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__k00zi2zs: BEGIN
+[0m00:25:39.328473 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m00:25:39.329257 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m00:25:39.329656 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__k00zi2zs"
+[0m00:25:39.329997 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__k00zi2zs: EXPLAIN -- Read Elements From Semantic Model 'branches'
+-- Select: ['branch_name', 'branch_type', 'city', 'district']
+SELECT
+  branch_name
+  , branch_type
+  , city
+  , district
+FROM "databank"."main"."dim_branch" branches_src_0
+[0m00:25:39.331241 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m00:25:39.332267 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__k00zi2zs: ROLLBACK
+[0m00:25:39.333043 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__k00zi2zs: Close
+[0m00:25:39.341522 [debug] [MainThread]: Re-using an available connection from the pool (formerly MetricFlow_dry_run_request_mf_rid__k00zi2zs, now MetricFlow_dry_run_request_mf_rid__wtmud400)
+[0m00:25:39.341963 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__wtmud400"
+[0m00:25:39.342293 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__wtmud400: BEGIN
+[0m00:25:39.342622 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m00:25:39.343360 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m00:25:39.344030 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__wtmud400"
+[0m00:25:39.344686 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__wtmud400: EXPLAIN -- Read Elements From Semantic Model 'customers'
+-- Metric Time Dimension 'onboarding_date'
+-- Select: [
+--   'segment',
+--   'age_band',
+--   'city',
+--   'occupation',
+--   'risk_band',
+--   'preferred_channel',
+--   'next_best_offer',
+--   'is_active',
+--   'is_high_value',
+--   'is_at_risk',
+--   'is_cross_sell_eligible',
+--   'onboarding_date__day',
+--   'onboarding_date__week',
+--   'onboarding_date__month',
+--   'onboarding_date__quarter',
+--   'onboarding_date__year',
+--   'onboarding_date__extract_year',
+--   'onboarding_date__extract_quarter',
+--   'onboarding_date__extract_month',
+--   'onboarding_date__extract_day',
+--   'onboarding_date__extract_dow',
+--   'onboarding_date__extract_doy',
+-- ]
+SELECT
+  DATE_TRUNC('day', onboarding_date) AS onboarding_date__day
+  , DATE_TRUNC('week', onboarding_date) AS onboarding_date__week
+  , DATE_TRUNC('month', onboarding_date) AS onboarding_date__month
+  , DATE_TRUNC('quarter', onboarding_date) AS onboarding_date__quarter
+  , DATE_TRUNC('year', onboarding_date) AS onboarding_date__year
+  , EXTRACT(year FROM onboarding_date) AS onboarding_date__extract_year
+  , EXTRACT(quarter FROM onboarding_date) AS onboarding_date__extract_quarter
+  , EXTRACT(month FROM onboarding_date) AS onboarding_date__extract_month
+  , EXTRACT(day FROM onboarding_date) AS onboarding_date__extract_day
+  , EXTRACT(isodow FROM onboarding_date) AS onboarding_date__extract_dow
+  , EXTRACT(doy FROM onboarding_date) AS onboarding_date__extract_doy
+  , segment
+  , age_band
+  , city
+  , occupation
+  , risk_band
+  , preferred_channel
+  , next_best_offer
+  , is_active
+  , is_high_value
+  , is_at_risk
+  , is_cross_sell_eligible
+FROM "databank"."main"."mart_customer_360" customers_src_0
+[0m00:25:39.349737 [debug] [MainThread]: SQL status: OK in 0.004 seconds
+[0m00:25:39.350667 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__wtmud400: ROLLBACK
+[0m00:25:39.351334 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__wtmud400: Close
+[0m00:25:39.480535 [debug] [MainThread]: Re-using an available connection from the pool (formerly MetricFlow_dry_run_request_mf_rid__wtmud400, now MetricFlow_dry_run_request_mf_rid__knzc2eh1)
+[0m00:25:39.481166 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__knzc2eh1"
+[0m00:25:39.481703 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__knzc2eh1: BEGIN
+[0m00:25:39.482193 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m00:25:39.483250 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m00:25:39.483809 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__knzc2eh1"
+[0m00:25:39.484180 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__knzc2eh1: EXPLAIN -- Read Elements From Semantic Model 'branches'
+-- Select: ['branch']
+SELECT
+  branch_id AS branch
+FROM "databank"."main"."dim_branch" branches_src_2
+[0m00:25:39.485471 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m00:25:39.486445 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__knzc2eh1: ROLLBACK
+[0m00:25:39.487101 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__knzc2eh1: Close
+[0m00:25:39.492238 [debug] [MainThread]: Re-using an available connection from the pool (formerly MetricFlow_dry_run_request_mf_rid__knzc2eh1, now MetricFlow_dry_run_request_mf_rid__uwl937vv)
+[0m00:25:39.492703 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__uwl937vv"
+[0m00:25:39.493138 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__uwl937vv: BEGIN
+[0m00:25:39.493484 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m00:25:39.494150 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m00:25:39.494512 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__uwl937vv"
+[0m00:25:39.494810 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__uwl937vv: EXPLAIN -- Read Elements From Semantic Model 'customers'
+-- Metric Time Dimension 'onboarding_date'
+-- Select: ['customer', 'branch']
+SELECT
+  customer_id AS customer
+  , branch_id AS branch
+FROM "databank"."main"."mart_customer_360" customers_src_2
+[0m00:25:39.496215 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m00:25:39.497840 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__uwl937vv: ROLLBACK
+[0m00:25:39.498697 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__uwl937vv: Close
+[0m00:25:39.686623 [debug] [MainThread]: Re-using an available connection from the pool (formerly MetricFlow_dry_run_request_mf_rid__uwl937vv, now MetricFlow_dry_run_request_mf_rid__v9c5ic6x)
+[0m00:25:39.687184 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__v9c5ic6x"
+[0m00:25:39.688639 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__v9c5ic6x: BEGIN
+[0m00:25:39.689801 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m00:25:39.691293 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m00:25:39.691874 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__v9c5ic6x"
+[0m00:25:39.692328 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__v9c5ic6x: EXPLAIN -- Read Elements From Semantic Model 'customers'
+-- Metric Time Dimension 'onboarding_date'
+-- Select: [
+--   '__customers',
+--   '__active_customers',
+--   '__high_value_customers',
+--   '__total_balance_xof',
+--   '__products_held',
+--   '__digitally_engaged_customers',
+--   '__transactions_90d',
+--   '__digital_transactions_90d',
+--   '__at_risk_customers',
+--   '__high_value_at_risk_customers',
+--   '__open_complaints',
+--   '__cross_sell_eligible_customers',
+--   '__offers_received',
+--   '__offers_accepted',
+--   '__open_potential_value_xof',
+-- ]
+SELECT
+  1 AS __customers
+  , case when is_active then 1 else 0 end AS __active_customers
+  , case when is_high_value then 1 else 0 end AS __high_value_customers
+  , total_balance_xof AS __total_balance_xof
+  , products_held AS __products_held
+  , case when is_digitally_engaged then 1 else 0 end AS __digitally_engaged_customers
+  , txn_90d AS __transactions_90d
+  , digital_txn_90d AS __digital_transactions_90d
+  , case when is_at_risk then 1 else 0 end AS __at_risk_customers
+  , case when is_high_value_at_risk then 1 else 0 end AS __high_value_at_risk_customers
+  , open_complaints AS __open_complaints
+  , case when is_cross_sell_eligible then 1 else 0 end AS __cross_sell_eligible_customers
+  , offers_received AS __offers_received
+  , offers_accepted AS __offers_accepted
+  , open_potential_value_xof AS __open_potential_value_xof
+FROM "databank"."main"."mart_customer_360" customers_src_4
+[0m00:25:39.695132 [debug] [MainThread]: SQL status: OK in 0.002 seconds
+[0m00:25:39.696112 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__v9c5ic6x: ROLLBACK
+[0m00:25:39.696805 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__v9c5ic6x: Close
+[0m00:25:39.835005 [debug] [MainThread]: Re-using an available connection from the pool (formerly MetricFlow_dry_run_request_mf_rid__v9c5ic6x, now MetricFlow_dry_run_request_mf_rid__rkrf143c)
+[0m00:25:39.835504 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__rkrf143c"
+[0m00:25:39.835898 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__rkrf143c: BEGIN
+[0m00:25:39.836255 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m00:25:39.837009 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m00:25:39.837460 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__rkrf143c"
+[0m00:25:39.838558 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__rkrf143c: EXPLAIN SELECT
+  metric_time__day
+  , SUM(__customers) AS customers
+FROM (
+  SELECT
+    DATE_TRUNC('day', onboarding_date) AS metric_time__day
+    , 1 AS __customers
+  FROM "databank"."main"."mart_customer_360" customers_src_10000
+) subq_3
+GROUP BY
+  metric_time__day
+[0m00:25:39.844439 [debug] [MainThread]: SQL status: OK in 0.005 seconds
+[0m00:25:39.845482 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__rkrf143c: ROLLBACK
+[0m00:25:39.846209 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__rkrf143c: Close
+[0m00:25:39.859071 [debug] [MainThread]: Re-using an available connection from the pool (formerly MetricFlow_dry_run_request_mf_rid__rkrf143c, now MetricFlow_dry_run_request_mf_rid__oo0bmsd1)
+[0m00:25:39.859550 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__oo0bmsd1"
+[0m00:25:39.860058 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__oo0bmsd1: BEGIN
+[0m00:25:39.860435 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m00:25:39.861214 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m00:25:39.861616 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__oo0bmsd1"
+[0m00:25:39.862006 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__oo0bmsd1: EXPLAIN SELECT
+  metric_time__day
+  , SUM(__active_customers) AS active_customers
+FROM (
+  SELECT
+    DATE_TRUNC('day', onboarding_date) AS metric_time__day
+    , case when is_active then 1 else 0 end AS __active_customers
+  FROM "databank"."main"."mart_customer_360" customers_src_10000
+) subq_3
+GROUP BY
+  metric_time__day
+[0m00:25:39.864160 [debug] [MainThread]: SQL status: OK in 0.002 seconds
+[0m00:25:39.865133 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__oo0bmsd1: ROLLBACK
+[0m00:25:39.865792 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__oo0bmsd1: Close
+[0m00:25:39.878713 [debug] [MainThread]: Re-using an available connection from the pool (formerly MetricFlow_dry_run_request_mf_rid__oo0bmsd1, now MetricFlow_dry_run_request_mf_rid__uvmno7ss)
+[0m00:25:39.879217 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__uvmno7ss"
+[0m00:25:39.879604 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__uvmno7ss: BEGIN
+[0m00:25:39.879971 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m00:25:39.880717 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m00:25:39.881120 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__uvmno7ss"
+[0m00:25:39.881518 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__uvmno7ss: EXPLAIN SELECT
+  metric_time__day
+  , CAST(active_customers AS DOUBLE) / CAST(NULLIF(customers, 0) AS DOUBLE) AS active_customer_rate
+FROM (
+  SELECT
+    metric_time__day
+    , SUM(__active_customers) AS active_customers
+    , SUM(__customers) AS customers
+  FROM (
+    SELECT
+      DATE_TRUNC('day', onboarding_date) AS metric_time__day
+      , 1 AS __customers
+      , case when is_active then 1 else 0 end AS __active_customers
+    FROM "databank"."main"."mart_customer_360" customers_src_10000
+  ) subq_3
+  GROUP BY
+    metric_time__day
+) subq_5
+[0m00:25:39.885155 [debug] [MainThread]: SQL status: OK in 0.003 seconds
+[0m00:25:39.886171 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__uvmno7ss: ROLLBACK
+[0m00:25:39.886880 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__uvmno7ss: Close
+[0m00:25:39.900082 [debug] [MainThread]: Re-using an available connection from the pool (formerly MetricFlow_dry_run_request_mf_rid__uvmno7ss, now MetricFlow_dry_run_request_mf_rid__x3tftz4u)
+[0m00:25:39.900565 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__x3tftz4u"
+[0m00:25:39.900951 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__x3tftz4u: BEGIN
+[0m00:25:39.901315 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m00:25:39.902117 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m00:25:39.902505 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__x3tftz4u"
+[0m00:25:39.902890 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__x3tftz4u: EXPLAIN SELECT
+  metric_time__day
+  , SUM(__high_value_customers) AS high_value_customers
+FROM (
+  SELECT
+    DATE_TRUNC('day', onboarding_date) AS metric_time__day
+    , case when is_high_value then 1 else 0 end AS __high_value_customers
+  FROM "databank"."main"."mart_customer_360" customers_src_10000
+) subq_3
+GROUP BY
+  metric_time__day
+[0m00:25:39.905991 [debug] [MainThread]: SQL status: OK in 0.003 seconds
+[0m00:25:39.907306 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__x3tftz4u: ROLLBACK
+[0m00:25:39.908136 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__x3tftz4u: Close
+[0m00:25:39.919401 [debug] [MainThread]: Re-using an available connection from the pool (formerly MetricFlow_dry_run_request_mf_rid__x3tftz4u, now MetricFlow_dry_run_request_mf_rid__3wm9e5e6)
+[0m00:25:39.919899 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__3wm9e5e6"
+[0m00:25:39.920286 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__3wm9e5e6: BEGIN
+[0m00:25:39.920702 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m00:25:39.921669 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m00:25:39.922399 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__3wm9e5e6"
+[0m00:25:39.922963 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__3wm9e5e6: EXPLAIN SELECT
+  DATE_TRUNC('day', onboarding_date) AS metric_time__day
+  , SUM(total_balance_xof) AS total_balance_xof
+FROM "databank"."main"."mart_customer_360" customers_src_10000
+GROUP BY
+  DATE_TRUNC('day', onboarding_date)
+[0m00:25:39.924813 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m00:25:39.925735 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__3wm9e5e6: ROLLBACK
+[0m00:25:39.926353 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__3wm9e5e6: Close
+[0m00:25:39.937944 [debug] [MainThread]: Re-using an available connection from the pool (formerly MetricFlow_dry_run_request_mf_rid__3wm9e5e6, now MetricFlow_dry_run_request_mf_rid__ba6ouuve)
+[0m00:25:39.938982 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__ba6ouuve"
+[0m00:25:39.939827 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__ba6ouuve: BEGIN
+[0m00:25:39.940218 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m00:25:39.941002 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m00:25:39.941362 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__ba6ouuve"
+[0m00:25:39.941724 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__ba6ouuve: EXPLAIN SELECT
+  DATE_TRUNC('day', onboarding_date) AS metric_time__day
+  , SUM(products_held) AS products_held
+FROM "databank"."main"."mart_customer_360" customers_src_10000
+GROUP BY
+  DATE_TRUNC('day', onboarding_date)
+[0m00:25:39.943509 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m00:25:39.944430 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__ba6ouuve: ROLLBACK
+[0m00:25:39.945100 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__ba6ouuve: Close
+[0m00:25:39.956798 [debug] [MainThread]: Re-using an available connection from the pool (formerly MetricFlow_dry_run_request_mf_rid__ba6ouuve, now MetricFlow_dry_run_request_mf_rid__829asocx)
+[0m00:25:39.957241 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__829asocx"
+[0m00:25:39.957604 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__829asocx: BEGIN
+[0m00:25:39.957939 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m00:25:39.958747 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m00:25:39.959122 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__829asocx"
+[0m00:25:39.959475 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__829asocx: EXPLAIN SELECT
+  metric_time__day
+  , CAST(products_held AS DOUBLE) / CAST(NULLIF(customers, 0) AS DOUBLE) AS avg_products_per_customer
+FROM (
+  SELECT
+    metric_time__day
+    , SUM(__products_held) AS products_held
+    , SUM(__customers) AS customers
+  FROM (
+    SELECT
+      DATE_TRUNC('day', onboarding_date) AS metric_time__day
+      , 1 AS __customers
+      , products_held AS __products_held
+    FROM "databank"."main"."mart_customer_360" customers_src_10000
+  ) subq_3
+  GROUP BY
+    metric_time__day
+) subq_5
+[0m00:25:39.962096 [debug] [MainThread]: SQL status: OK in 0.002 seconds
+[0m00:25:39.963073 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__829asocx: ROLLBACK
+[0m00:25:39.963752 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__829asocx: Close
+[0m00:25:39.976976 [debug] [MainThread]: Re-using an available connection from the pool (formerly MetricFlow_dry_run_request_mf_rid__829asocx, now MetricFlow_dry_run_request_mf_rid__czkmx876)
+[0m00:25:39.977408 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__czkmx876"
+[0m00:25:39.977752 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__czkmx876: BEGIN
+[0m00:25:39.978070 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m00:25:39.978739 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m00:25:39.979087 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__czkmx876"
+[0m00:25:39.979441 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__czkmx876: EXPLAIN SELECT
+  metric_time__day
+  , SUM(__digitally_engaged_customers) AS digitally_engaged_customers
+FROM (
+  SELECT
+    DATE_TRUNC('day', onboarding_date) AS metric_time__day
+    , case when is_digitally_engaged then 1 else 0 end AS __digitally_engaged_customers
+  FROM "databank"."main"."mart_customer_360" customers_src_10000
+) subq_3
+GROUP BY
+  metric_time__day
+[0m00:25:39.981448 [debug] [MainThread]: SQL status: OK in 0.002 seconds
+[0m00:25:39.982367 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__czkmx876: ROLLBACK
+[0m00:25:39.983024 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__czkmx876: Close
+[0m00:25:39.994483 [debug] [MainThread]: Re-using an available connection from the pool (formerly MetricFlow_dry_run_request_mf_rid__czkmx876, now MetricFlow_dry_run_request_mf_rid__14dfs7e0)
+[0m00:25:39.995002 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__14dfs7e0"
+[0m00:25:39.995389 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__14dfs7e0: BEGIN
+[0m00:25:39.995789 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m00:25:39.996520 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m00:25:39.996913 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__14dfs7e0"
+[0m00:25:39.997304 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__14dfs7e0: EXPLAIN SELECT
+  metric_time__day
+  , CAST(digitally_engaged_customers AS DOUBLE) / CAST(NULLIF(customers, 0) AS DOUBLE) AS digital_engagement_rate
+FROM (
+  SELECT
+    metric_time__day
+    , SUM(__digitally_engaged_customers) AS digitally_engaged_customers
+    , SUM(__customers) AS customers
+  FROM (
+    SELECT
+      DATE_TRUNC('day', onboarding_date) AS metric_time__day
+      , 1 AS __customers
+      , case when is_digitally_engaged then 1 else 0 end AS __digitally_engaged_customers
+    FROM "databank"."main"."mart_customer_360" customers_src_10000
+  ) subq_3
+  GROUP BY
+    metric_time__day
+) subq_5
+[0m00:25:40.000323 [debug] [MainThread]: SQL status: OK in 0.003 seconds
+[0m00:25:40.001472 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__14dfs7e0: ROLLBACK
+[0m00:25:40.002270 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__14dfs7e0: Close
+[0m00:25:40.013816 [debug] [MainThread]: Re-using an available connection from the pool (formerly MetricFlow_dry_run_request_mf_rid__14dfs7e0, now MetricFlow_dry_run_request_mf_rid__k47or7ho)
+[0m00:25:40.014416 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__k47or7ho"
+[0m00:25:40.014831 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__k47or7ho: BEGIN
+[0m00:25:40.015300 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m00:25:40.016057 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m00:25:40.016448 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__k47or7ho"
+[0m00:25:40.016842 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__k47or7ho: EXPLAIN SELECT
+  DATE_TRUNC('day', onboarding_date) AS metric_time__day
+  , SUM(txn_90d) AS transactions_90d
+FROM "databank"."main"."mart_customer_360" customers_src_10000
+GROUP BY
+  DATE_TRUNC('day', onboarding_date)
+[0m00:25:40.018659 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m00:25:40.019591 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__k47or7ho: ROLLBACK
+[0m00:25:40.020233 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__k47or7ho: Close
+[0m00:25:40.033443 [debug] [MainThread]: Re-using an available connection from the pool (formerly MetricFlow_dry_run_request_mf_rid__k47or7ho, now MetricFlow_dry_run_request_mf_rid__ekrc23wo)
+[0m00:25:40.033880 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__ekrc23wo"
+[0m00:25:40.034202 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__ekrc23wo: BEGIN
+[0m00:25:40.034537 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m00:25:40.035241 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m00:25:40.035601 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__ekrc23wo"
+[0m00:25:40.035929 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__ekrc23wo: EXPLAIN SELECT
+  DATE_TRUNC('day', onboarding_date) AS metric_time__day
+  , SUM(digital_txn_90d) AS digital_transactions_90d
+FROM "databank"."main"."mart_customer_360" customers_src_10000
+GROUP BY
+  DATE_TRUNC('day', onboarding_date)
+[0m00:25:40.037966 [debug] [MainThread]: SQL status: OK in 0.002 seconds
+[0m00:25:40.039221 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__ekrc23wo: ROLLBACK
+[0m00:25:40.040138 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__ekrc23wo: Close
+[0m00:25:40.051034 [debug] [MainThread]: Re-using an available connection from the pool (formerly MetricFlow_dry_run_request_mf_rid__ekrc23wo, now MetricFlow_dry_run_request_mf_rid__i6f187fh)
+[0m00:25:40.051514 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__i6f187fh"
+[0m00:25:40.051883 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__i6f187fh: BEGIN
+[0m00:25:40.052232 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m00:25:40.053064 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m00:25:40.053511 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__i6f187fh"
+[0m00:25:40.053926 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__i6f187fh: EXPLAIN SELECT
+  metric_time__day
+  , CAST(digital_transactions_90d AS DOUBLE) / CAST(NULLIF(transactions_90d, 0) AS DOUBLE) AS digital_transaction_share
+FROM (
+  SELECT
+    DATE_TRUNC('day', onboarding_date) AS metric_time__day
+    , SUM(digital_txn_90d) AS digital_transactions_90d
+    , SUM(txn_90d) AS transactions_90d
+  FROM "databank"."main"."mart_customer_360" customers_src_10000
+  GROUP BY
+    DATE_TRUNC('day', onboarding_date)
+) subq_5
+[0m00:25:40.056969 [debug] [MainThread]: SQL status: OK in 0.002 seconds
+[0m00:25:40.057994 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__i6f187fh: ROLLBACK
+[0m00:25:40.058834 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__i6f187fh: Close
+[0m00:25:40.070004 [debug] [MainThread]: Re-using an available connection from the pool (formerly MetricFlow_dry_run_request_mf_rid__i6f187fh, now MetricFlow_dry_run_request_mf_rid__brnh4k9i)
+[0m00:25:40.070492 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__brnh4k9i"
+[0m00:25:40.071077 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__brnh4k9i: BEGIN
+[0m00:25:40.071690 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m00:25:40.072702 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m00:25:40.073189 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__brnh4k9i"
+[0m00:25:40.073687 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__brnh4k9i: EXPLAIN SELECT
+  metric_time__day
+  , SUM(__at_risk_customers) AS at_risk_customers
+FROM (
+  SELECT
+    DATE_TRUNC('day', onboarding_date) AS metric_time__day
+    , case when is_at_risk then 1 else 0 end AS __at_risk_customers
+  FROM "databank"."main"."mart_customer_360" customers_src_10000
+) subq_3
+GROUP BY
+  metric_time__day
+[0m00:25:40.075926 [debug] [MainThread]: SQL status: OK in 0.002 seconds
+[0m00:25:40.077109 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__brnh4k9i: ROLLBACK
+[0m00:25:40.078026 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__brnh4k9i: Close
+[0m00:25:40.089567 [debug] [MainThread]: Re-using an available connection from the pool (formerly MetricFlow_dry_run_request_mf_rid__brnh4k9i, now MetricFlow_dry_run_request_mf_rid__4w0k74z6)
+[0m00:25:40.090379 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__4w0k74z6"
+[0m00:25:40.091105 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__4w0k74z6: BEGIN
+[0m00:25:40.091867 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m00:25:40.093232 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m00:25:40.093806 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__4w0k74z6"
+[0m00:25:40.094213 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__4w0k74z6: EXPLAIN SELECT
+  metric_time__day
+  , CAST(at_risk_customers AS DOUBLE) / CAST(NULLIF(customers, 0) AS DOUBLE) AS at_risk_rate
+FROM (
+  SELECT
+    metric_time__day
+    , SUM(__at_risk_customers) AS at_risk_customers
+    , SUM(__customers) AS customers
+  FROM (
+    SELECT
+      DATE_TRUNC('day', onboarding_date) AS metric_time__day
+      , 1 AS __customers
+      , case when is_at_risk then 1 else 0 end AS __at_risk_customers
+    FROM "databank"."main"."mart_customer_360" customers_src_10000
+  ) subq_3
+  GROUP BY
+    metric_time__day
+) subq_5
+[0m00:25:40.096971 [debug] [MainThread]: SQL status: OK in 0.002 seconds
+[0m00:25:40.098158 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__4w0k74z6: ROLLBACK
+[0m00:25:40.099172 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__4w0k74z6: Close
+[0m00:25:40.113637 [debug] [MainThread]: Re-using an available connection from the pool (formerly MetricFlow_dry_run_request_mf_rid__4w0k74z6, now MetricFlow_dry_run_request_mf_rid__02xnonra)
+[0m00:25:40.114555 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__02xnonra"
+[0m00:25:40.115224 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__02xnonra: BEGIN
+[0m00:25:40.115728 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m00:25:40.116588 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m00:25:40.117034 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__02xnonra"
+[0m00:25:40.117416 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__02xnonra: EXPLAIN SELECT
+  metric_time__day
+  , SUM(__high_value_at_risk_customers) AS high_value_at_risk_customers
+FROM (
+  SELECT
+    DATE_TRUNC('day', onboarding_date) AS metric_time__day
+    , case when is_high_value_at_risk then 1 else 0 end AS __high_value_at_risk_customers
+  FROM "databank"."main"."mart_customer_360" customers_src_10000
+) subq_3
+GROUP BY
+  metric_time__day
+[0m00:25:40.120156 [debug] [MainThread]: SQL status: OK in 0.002 seconds
+[0m00:25:40.122332 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__02xnonra: ROLLBACK
+[0m00:25:40.124245 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__02xnonra: Close
+[0m00:25:40.136225 [debug] [MainThread]: Re-using an available connection from the pool (formerly MetricFlow_dry_run_request_mf_rid__02xnonra, now MetricFlow_dry_run_request_mf_rid__mv3w3ol7)
+[0m00:25:40.136742 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__mv3w3ol7"
+[0m00:25:40.137622 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__mv3w3ol7: BEGIN
+[0m00:25:40.138686 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m00:25:40.139951 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m00:25:40.140663 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__mv3w3ol7"
+[0m00:25:40.141248 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__mv3w3ol7: EXPLAIN SELECT
+  DATE_TRUNC('day', onboarding_date) AS metric_time__day
+  , SUM(open_complaints) AS open_complaints
+FROM "databank"."main"."mart_customer_360" customers_src_10000
+GROUP BY
+  DATE_TRUNC('day', onboarding_date)
+[0m00:25:40.143719 [debug] [MainThread]: SQL status: OK in 0.002 seconds
+[0m00:25:40.145030 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__mv3w3ol7: ROLLBACK
+[0m00:25:40.145943 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__mv3w3ol7: Close
+[0m00:25:40.158618 [debug] [MainThread]: Re-using an available connection from the pool (formerly MetricFlow_dry_run_request_mf_rid__mv3w3ol7, now MetricFlow_dry_run_request_mf_rid__1mdtoc02)
+[0m00:25:40.159310 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__1mdtoc02"
+[0m00:25:40.159819 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__1mdtoc02: BEGIN
+[0m00:25:40.160292 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m00:25:40.161315 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m00:25:40.161887 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__1mdtoc02"
+[0m00:25:40.162407 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__1mdtoc02: EXPLAIN SELECT
+  metric_time__day
+  , SUM(__cross_sell_eligible_customers) AS cross_sell_eligible_customers
+FROM (
+  SELECT
+    DATE_TRUNC('day', onboarding_date) AS metric_time__day
+    , case when is_cross_sell_eligible then 1 else 0 end AS __cross_sell_eligible_customers
+  FROM "databank"."main"."mart_customer_360" customers_src_10000
+) subq_3
+GROUP BY
+  metric_time__day
+[0m00:25:40.165243 [debug] [MainThread]: SQL status: OK in 0.002 seconds
+[0m00:25:40.166478 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__1mdtoc02: ROLLBACK
+[0m00:25:40.167350 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__1mdtoc02: Close
+[0m00:25:40.182614 [debug] [MainThread]: Re-using an available connection from the pool (formerly MetricFlow_dry_run_request_mf_rid__1mdtoc02, now MetricFlow_dry_run_request_mf_rid__x72u4k4m)
+[0m00:25:40.183103 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__x72u4k4m"
+[0m00:25:40.183829 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__x72u4k4m: BEGIN
+[0m00:25:40.184362 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m00:25:40.185278 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m00:25:40.185825 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__x72u4k4m"
+[0m00:25:40.186245 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__x72u4k4m: EXPLAIN SELECT
+  DATE_TRUNC('day', onboarding_date) AS metric_time__day
+  , SUM(offers_received) AS offers_received
+FROM "databank"."main"."mart_customer_360" customers_src_10000
+GROUP BY
+  DATE_TRUNC('day', onboarding_date)
+[0m00:25:40.188786 [debug] [MainThread]: SQL status: OK in 0.002 seconds
+[0m00:25:40.190125 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__x72u4k4m: ROLLBACK
+[0m00:25:40.190925 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__x72u4k4m: Close
+[0m00:25:40.201757 [debug] [MainThread]: Re-using an available connection from the pool (formerly MetricFlow_dry_run_request_mf_rid__x72u4k4m, now MetricFlow_dry_run_request_mf_rid__8l53rrhx)
+[0m00:25:40.202286 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__8l53rrhx"
+[0m00:25:40.202693 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__8l53rrhx: BEGIN
+[0m00:25:40.203075 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m00:25:40.204104 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m00:25:40.204825 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__8l53rrhx"
+[0m00:25:40.205305 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__8l53rrhx: EXPLAIN SELECT
+  DATE_TRUNC('day', onboarding_date) AS metric_time__day
+  , SUM(offers_accepted) AS offers_accepted
+FROM "databank"."main"."mart_customer_360" customers_src_10000
+GROUP BY
+  DATE_TRUNC('day', onboarding_date)
+[0m00:25:40.207475 [debug] [MainThread]: SQL status: OK in 0.002 seconds
+[0m00:25:40.208507 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__8l53rrhx: ROLLBACK
+[0m00:25:40.209265 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__8l53rrhx: Close
+[0m00:25:40.220284 [debug] [MainThread]: Re-using an available connection from the pool (formerly MetricFlow_dry_run_request_mf_rid__8l53rrhx, now MetricFlow_dry_run_request_mf_rid__75fz2z2l)
+[0m00:25:40.221081 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__75fz2z2l"
+[0m00:25:40.221676 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__75fz2z2l: BEGIN
+[0m00:25:40.222135 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m00:25:40.223150 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m00:25:40.223754 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__75fz2z2l"
+[0m00:25:40.224196 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__75fz2z2l: EXPLAIN SELECT
+  metric_time__day
+  , CAST(offers_accepted AS DOUBLE) / CAST(NULLIF(offers_received, 0) AS DOUBLE) AS offer_conversion_rate
+FROM (
+  SELECT
+    DATE_TRUNC('day', onboarding_date) AS metric_time__day
+    , SUM(offers_accepted) AS offers_accepted
+    , SUM(offers_received) AS offers_received
+  FROM "databank"."main"."mart_customer_360" customers_src_10000
+  GROUP BY
+    DATE_TRUNC('day', onboarding_date)
+) subq_5
+[0m00:25:40.226865 [debug] [MainThread]: SQL status: OK in 0.002 seconds
+[0m00:25:40.227883 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__75fz2z2l: ROLLBACK
+[0m00:25:40.228762 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__75fz2z2l: Close
+[0m00:25:40.242628 [debug] [MainThread]: Re-using an available connection from the pool (formerly MetricFlow_dry_run_request_mf_rid__75fz2z2l, now MetricFlow_dry_run_request_mf_rid__forstkxw)
+[0m00:25:40.243119 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__forstkxw"
+[0m00:25:40.243489 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__forstkxw: BEGIN
+[0m00:25:40.243863 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m00:25:40.244759 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m00:25:40.245155 [debug] [MainThread]: Using duckdb connection "MetricFlow_dry_run_request_mf_rid__forstkxw"
+[0m00:25:40.245528 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__forstkxw: EXPLAIN SELECT
+  DATE_TRUNC('day', onboarding_date) AS metric_time__day
+  , SUM(open_potential_value_xof) AS open_potential_value_xof
+FROM "databank"."main"."mart_customer_360" customers_src_10000
+GROUP BY
+  DATE_TRUNC('day', onboarding_date)
+[0m00:25:40.247481 [debug] [MainThread]: SQL status: OK in 0.002 seconds
+[0m00:25:40.248447 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__forstkxw: ROLLBACK
+[0m00:25:40.249159 [debug] [MainThread]: On MetricFlow_dry_run_request_mf_rid__forstkxw: Close
+[0m00:26:41.428420 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024A3D86B4D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024A3CAE60D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024A40863B10>]}
+
+
+============================== 00:26:41.439671 | 17737a1c-ebc0-4b42-83e4-cc42a1d4742e ==============================
+[0m00:26:41.439671 [info ] [MainThread]: Running with dbt=1.12.7
+[0m00:26:41.440301 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'maximum_seed_size_mib': '1', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'True', 'warn_error': 'None', 'profiles_dir': 'C:\\Banking_project\\dbt_project', 'invocation_command': 'dbt query --metrics customers,active_customers,at_risk_customers,high_value_at_risk_customers', 'hints_enabled': 'True', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'use_colors': 'True', 'log_path': 'C:\\Banking_project\\dbt_project\\logs'}
+[0m00:26:41.472253 [info ] [MainThread]: dbt version: 1.12.7
+[0m00:26:41.472694 [info ] [MainThread]: python version: 3.14.0
+[0m00:26:41.473031 [info ] [MainThread]: python path: C:\Banking_project\.venv\Scripts\python.exe
+[0m00:26:41.473353 [info ] [MainThread]: os info: Windows-11-10.0.26300-SP0
+[0m00:26:41.654106 [info ] [MainThread]: Using profiles dir at C:\Banking_project\dbt_project
+[0m00:26:41.654493 [info ] [MainThread]: Using profiles.yml file at C:\Banking_project\dbt_project\profiles.yml
+[0m00:26:41.654778 [info ] [MainThread]: Using dbt_project.yml file at C:\Banking_project\dbt_project\dbt_project.yml
+[0m00:26:41.658139 [info ] [MainThread]: adapter type: duckdb
+[0m00:26:41.658611 [info ] [MainThread]: adapter version: 1.11.1
+[0m00:26:41.784566 [info ] [MainThread]: Configuration:
+[0m00:26:41.784964 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m00:26:41.785285 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m00:26:41.785583 [info ] [MainThread]: Required dependencies:
+[0m00:26:41.785902 [debug] [MainThread]: Executing "git --help"
+[0m00:26:41.834569 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--no-lazy-fetch]\n           [--no-optional-locks] [--no-advice] [--bare] [--git-dir=<path>]\n           [--work-tree=<path>] [--namespace=<name>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone      Clone a repository into a new directory\n   init       Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add        Add file contents to the index\n   mv         Move or rename a file, a directory, or a symlink\n   restore    Restore working tree files\n   rm         Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect     Use binary search to find the commit that introduced a bug\n   diff       Show changes between commits, commit and working tree, etc\n   grep       Print lines matching a pattern\n   log        Show commit logs\n   show       Show various types of objects\n   status     Show the working tree status\n\ngrow, mark and tweak your common history\n   backfill   Download missing objects in a partial clone\n   branch     List, create, or delete branches\n   commit     Record changes to the repository\n   merge      Join two or more development histories together\n   rebase     Reapply commits on top of another base tip\n   reset      Reset current HEAD to the specified state\n   switch     Switch branches\n   tag        Create, list, delete or verify a tag object signed with GPG\n\ncollaborate (see also: git help workflows)\n   fetch      Download objects and refs from another repository\n   pull       Fetch from and integrate with another repository or a local branch\n   push       Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m00:26:41.835089 [debug] [MainThread]: STDERR: "b''"
+[0m00:26:41.835536 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m00:26:41.835849 [info ] [MainThread]: Connection:
+[0m00:26:41.836151 [info ] [MainThread]:   database: databank
+[0m00:26:41.836467 [info ] [MainThread]:   schema: main
+[0m00:26:41.836771 [info ] [MainThread]:   path: ../data/databank.duckdb
+[0m00:26:41.837069 [info ] [MainThread]:   config_options: None
+[0m00:26:41.837387 [info ] [MainThread]:   extensions: None
+[0m00:26:41.837681 [info ] [MainThread]:   settings: {}
+[0m00:26:41.837983 [info ] [MainThread]:   external_root: .
+[0m00:26:41.838290 [info ] [MainThread]:   use_credential_provider: None
+[0m00:26:41.838566 [info ] [MainThread]:   attach: None
+[0m00:26:41.838889 [info ] [MainThread]:   filesystems: None
+[0m00:26:41.839182 [info ] [MainThread]:   remote: None
+[0m00:26:41.839443 [info ] [MainThread]:   plugins: None
+[0m00:26:41.839704 [info ] [MainThread]:   disable_transactions: False
+[0m00:26:41.840210 [info ] [MainThread]: Registered adapter: duckdb=1.11.1
+[0m00:26:42.230024 [debug] [MainThread]: Acquiring new duckdb connection 'debug'
+[0m00:26:42.304278 [debug] [MainThread]: Using duckdb connection "debug"
+[0m00:26:42.304713 [debug] [MainThread]: On debug: select 1 as id
+[0m00:26:42.305040 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m00:26:42.354780 [debug] [MainThread]: SQL status: OK in 0.050 seconds
+[0m00:26:42.355974 [debug] [MainThread]: On debug: Close
+[0m00:26:42.356466 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m00:26:42.356771 [info ] [MainThread]: [32mAll checks passed![0m
+[0m00:26:42.357503 [debug] [MainThread]: Command `cli debug` succeeded at 00:26:42.357387 after 1.05 seconds
+[0m00:26:42.357841 [debug] [MainThread]: Connection 'debug' was properly closed.
+[0m00:26:42.358205 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024A40B929E0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024A40D23410>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024A40CE67A0>]}
+[0m00:26:42.358643 [debug] [MainThread]: Flushing usage events
+[0m00:26:43.368987 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m00:26:43.427701 [debug] [MainThread]: Acquiring new duckdb connection 'MetricFlow_request_mf_rid__4l2c80h4'
+[0m00:26:43.428194 [debug] [MainThread]: Using duckdb connection "MetricFlow_request_mf_rid__4l2c80h4"
+[0m00:26:43.428583 [debug] [MainThread]: On MetricFlow_request_mf_rid__4l2c80h4: BEGIN
+[0m00:26:43.428951 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m00:26:43.429741 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m00:26:43.430131 [debug] [MainThread]: Using duckdb connection "MetricFlow_request_mf_rid__4l2c80h4"
+[0m00:26:43.430520 [debug] [MainThread]: On MetricFlow_request_mf_rid__4l2c80h4: -- Read Elements From Semantic Model 'customers'
+-- Metric Time Dimension 'onboarding_date'
+-- Select: ['__customers', '__active_customers', '__at_risk_customers', '__high_value_at_risk_customers']
+-- Select: ['__customers', '__active_customers', '__at_risk_customers', '__high_value_at_risk_customers']
+-- Aggregate Inputs for Simple Metrics
+-- Compute Metrics via Expressions
+-- Write to DataTable
+SELECT
+  SUM(1) AS customers
+  , SUM(case when is_active then 1 else 0 end) AS active_customers
+  , SUM(case when is_at_risk then 1 else 0 end) AS at_risk_customers
+  , SUM(case when is_high_value_at_risk then 1 else 0 end) AS high_value_at_risk_customers
+FROM "databank"."main"."mart_customer_360" customers_src_10000
+[0m00:26:43.443165 [debug] [MainThread]: SQL status: OK in 0.012 seconds
+[0m00:26:43.445044 [debug] [MainThread]: On MetricFlow_request_mf_rid__4l2c80h4: ROLLBACK
+[0m00:26:43.445738 [debug] [MainThread]: On MetricFlow_request_mf_rid__4l2c80h4: Close
