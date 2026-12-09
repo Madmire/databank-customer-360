@@ -120,12 +120,12 @@ select
         when digital_txn_90d = 0        then 'Digital activation'
     end as next_best_offer,
 
+
     case
         when not is_cross_sell_eligible then null
         when lacks_loan and is_salaried then 'Salaire crédité sur 90j, aucun prêt, aucun retard de paiement'
         when lacks_active_card          then 'Aucune carte active'
         when lacks_savings              then 'Aucun compte épargne ouvert'
-        when digital_txn_90d = 0        then 'Aucune activité digitale sur 90j'
         when digital_txn_90d = 0 and sessions_90d > 0 then 'Se connecte sans transiger sur 90j : activer les paiements'
         when digital_txn_90d = 0                       then 'Aucune connexion ni transaction digitale sur 90j'
     end as next_best_offer_reason

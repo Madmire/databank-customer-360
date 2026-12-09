@@ -1,0 +1,4 @@
+services:
+  superset:
+    volumes:
+      - D:/Bureau/Banking_project/data/superset:/app/databank:ro
