@@ -44,6 +44,10 @@ Les données fournies n'avaient ni sessions digitales, ni départs, ni catalogue
 
 Six onglets : **Portefeuille** (base clients, encours, produits), **Engagement digital** (profils d'usage, part des transactions digitales, évolution), **Rétention et risque** (clients à risque, liste de priorité, backtest), **Ventes croisées** (clients éligibles, offres, lacunes des clients à forte valeur), **Customer 360** (fiche individuelle filtrée par client) et **Recommandations**. Les métriques principales sont recréées dans Superset avec les mêmes noms que la couche MetricFlow et ont été contrôlées contre les valeurs de référence (140, 116, 41, 9, 88...).
 
+## 6. MCP 
+
+Un serveur MCP en lecture seule expose 6 outils (KPI, fiche client, offres, métriques MetricFlow) à un assistant IA.
+
 ## 6. Résultats principaux
 
 - 140 clients, 82,9 % actifs, 2,13 produits par client, 425 M XOF d'encours.
@@ -71,4 +75,4 @@ Les anomalies relevées (indicateur de salaire peu fiable, indicateurs digitaux 
 2. Avec de vraies étiquettes, entraîner un modèle de risque et le comparer aux règles actuelles.
 3. Orchestrer le pipeline et lancer les tests à chaque modification (intégration continue).
 4. Brancher Superset sur la couche sémantique, pour une seule définition des métriques.
-5. Exposer les données par une interface agentique (MCP) en lecture seule.
+

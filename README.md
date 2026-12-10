@@ -17,6 +17,7 @@ export_for_superset.py         copie les tables finales pour Superset
 check_counts.py                contrôle du nombre de lignes des faits
 dbt_project/                   staging, intermediate, marts, semantic, seeds, tests
 superset/                      docker-compose.databank.yml, export du dashboard (.zip)
+mcp_server/                    serveur MCP en lecture seule (outils pour un assistant IA)
 docs/                          note de synthèse, recommandations, qualité des données
 ```
 
@@ -31,7 +32,7 @@ docs/                          note de synthèse, recommandations, qualité des 
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-pip install dbt-core==1.12.7 dbt-duckdb==1.11.1 duckdb==2.0.1 dbt-metricflow pandas openpyxl
+pip install dbt-core==1.12.7 dbt-duckdb==1.11.1 duckdb==2.0.1 dbt-metricflow pandas openpyxl "mcp>=1.0,<2"
 ```
 
 ## Reconstruire toute la base, de zéro
@@ -142,8 +143,44 @@ dbt docs serve --profiles-dir .
 
 ## Limites connues
 
-Voir `docs/writeup.md`, section 8. En bref : données simulées pour les sessions et les départs, échantillon de 140 clients, métriques dupliquées entre MetricFlow et Superset, pilote DuckDB à installer à la main dans Superset.
+Voir `docs/writeup.md`, section 8. En bref : données simulées pour les sessions et les départs, échantillon de 140 clients, métriques dupliquées entre MetricFlow et Superset, pilote DuckDB à installer à la main dans Superset et sans authentification pour le serveur MCP (usage local)
 
 ## Démonstration Dashboard
 
 https://drive.google.com/file/d/1o6l1ZWEUZY9Y0Ex_heCHM5xCS7NBEZFV/view?usp=drive_link
+
+
+
+## Interface IA (serveur MCP)
+
+Un serveur MCP (`mcp_server/server.py`) expose les données à un assistant IA, en lecture seule.
+Il n'embarque aucun modèle : il fournit des outils fixes, au lieu de laisser l'assistant écrire du SQL.
+
+| Outil | Rôle |
+|---|---|
+| `get_portfolio_kpis` | KPI du portefeuille (clients, actifs, à risque, éligibles, encours) |
+| `get_customer_360(customer_id)` | Fiche d'un client : flags, raisons de risque, meilleure offre |
+| `list_high_value_at_risk(limit)` | Clients à forte valeur et à risque |
+| `list_offers(offer, limit)` | Clients éligibles et offre recommandée |
+| `list_metrics` | Métriques de la couche sémantique MetricFlow |
+| `query_metric(metric, group_by)` | Calcule une métrique MetricFlow (définition unique) |
+
+Garde-fous : base ouverte en lecture seule, requêtes paramétrées, résultats limités à 100 lignes,
+métriques choisies dans une liste validée, aucune donnée personnelle directe (nom, genre, revenu).
+
+Prérequis : `dbt build` puis `dbt parse` (génère le manifeste sémantique) et `python -m pip install "mcp>=1.0,<2"`.
+Test : `python mcp_server/test_client.py`
+
+Limites : `query_metric` lance MetricFlow en sous-processus (quelques secondes par appel) ;
+les définitions des métriques ne sont pas toutes décrites ; pas d'authentification (usage local).
+
+
+Démonstration : `docs/screenshots/Demo_MCP.pdf` (assistant interrogeant les données via le serveur MCP).
+
+Branchement dans un client MCP de bureau : ajouter le bloc suivant à la clé `mcpServers`
+du fichier de configuration du client (chemins à adapter), puis redémarrer l'application.
+
+    "databank": {
+      "command": "<chemin>\\.venv\\Scripts\\python.exe",
+      "args": ["<chemin>\\mcp_server\\server.py"]
+    }
