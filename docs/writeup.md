@@ -48,7 +48,7 @@ Six onglets : **Portefeuille** (base clients, encours, produits), **Engagement d
 
 Un serveur MCP en lecture seule expose 6 outils (KPI, fiche client, offres, métriques MetricFlow) à un assistant IA.
 
-## 6. Résultats principaux
+## 7. Résultats principaux
 
 - 140 clients, 82,9 % actifs, 2,13 produits par client, 425 M XOF d'encours.
 - 41 clients à risque (29,3 %), dont 9 à forte valeur, qui pèsent 81,2 M XOF (19,1 % de l'encours). La tranche 35-44 ans concentre 19 des 41.
@@ -58,21 +58,40 @@ Un serveur MCP en lecture seule expose 6 outils (KPI, fiche client, offres, mét
 
 Les recommandations détaillées sont dans `docs/executive_recommendations.md`.
 
-## 7. Qualité des données
+## 8. Qualité des données
 
 Les anomalies relevées (indicateur de salaire peu fiable, indicateurs digitaux du profil contredits par le comportement, 31 offres envoyées sans consentement, offres incohérentes avec leur produit visé, dates futures, canal SMS absent, plaintes non rattachables aux interactions) et leur traitement sont détaillés dans `docs/data_quality.md`.
 
-## 8. Limites
+## 9. Réponses aux questions d'acceptation
+
+**1. Quels clients paraissent sains mais montrent des signes précoces de départ ?**
+29 clients sont actifs (compte ouvert, au moins 3 transactions sur 90 jours) tout en étant à risque, soit 25 % des 116 actifs. Leurs signaux : 15 interactions négatives, 8 plaintes ouvertes, 7 baisses d'activité (un client peut cumuler plusieurs signaux). Ce sont les premiers à appeler, avant que l'activité ne s'effondre. La liste est dans l'onglet « Rétention et risque ».
+
+**2. Quels clients prioriser pour un prêt personnel ou une carte ?**
+88 clients sont éligibles (consentement marketing, compte ouvert, aucun retard de paiement ni plainte ouverte, au moins une lacune produit). 82 ont une offre : prêt personnel s'ils ont un salaire crédité sur 90 jours, sinon carte, épargne ou activation digitale. Les 6 autres n'ont que le prêt comme lacune et pas de salaire crédité : on ne leur propose rien.
+
+**3. Quelles lacunes produit chez les clients à forte valeur actifs en digital ?**
+9 clients sont concernés (forte valeur, actifs en digital, au moins une lacune parmi carte, prêt et épargne). 4 n'ont aucune offre : 3 faute de consentement marketing, 1 à cause d'une plainte ouverte. Le consentement est donc le premier frein commercial sur cette cible.
+
+**4. Quelles plaintes sont les plus associées à une baisse d'activité ou à une adoption plus faible ?**
+Sur les 42 plaintes (une par client), l'association avec la baisse d'activité est faible : l'activité moyenne de l'ensemble des clients progresse (9,2 transactions sur 90 jours contre 7,4 avant). Seule la catégorie « Service quality » (9 plaintes) ne progresse pas (5,4 contre 5,6) et affiche la plus forte part de clients en baisse (2 sur 9, contre 14 % pour tous les clients). Côté adoption, les clients ayant déposé des plaintes « Service quality », « Transfer delay », « Card dispute » ou « ATM issue » détiennent moins de produits (1,75 à 1,89 contre 2,13 en moyenne), alors que ceux de « Fee complaint » en détiennent plus (2,83). Les effectifs sont très petits (4 à 9 plaintes par catégorie) : c'est une piste à confirmer, pas une relation de cause à effet.
+
+**5. Comment expliquer pourquoi un client est signalé ?**
+Chaque flag a une raison lisible : `risk_reasons` (baisse d'activité, plainte ouverte, interaction négative) et `next_best_offer_reason` (par exemple « Salaire crédité sur 90j, aucun prêt, aucun retard de paiement »). L'onglet « Customer 360 » les affiche pour un client choisi, avec ses produits, ses transactions et ses offres. Le serveur MCP les expose aussi à un assistant.
+
+**6. Quelles données supplémentaires amélioreraient les recommandations ?**
+Les vrais départs (date et motif) pour valider le score de risque, les journaux réels de connexion, la marge par produit, l'historique du consentement marketing et un identifiant commun entre plaintes et interactions.
+
+## 10. Limites
 
 - **Échantillon minuscule** : 140 clients et 13 départs simulés. Les départs sont générés à partir des mêmes signaux que ceux testés : le backtest (le signal « à risque » repère 8 départs sur 13, précision 19,5 %, lift 2,1) vérifie la mécanique du calcul, il ne valide pas la capacité prédictive. Le lift de « forte valeur à risque » (5,98) repose sur 9 clients.
 - **Deux définitions des métriques** : Superset ne lit pas MetricFlow, donc les métriques principales sont recréées dans Superset. Elles ont été contrôlées contre les valeurs de référence, mais peuvent diverger si l'une est modifiée.
 - **Superset** : le pilote DuckDB s'installe à la main dans le conteneur, et le fichier est exporté dans un ancien format de stockage (DuckDB 2.0 en local, 1.x dans l'image Superset).
 - **Photo à une date** : pas de modèles incrémentaux, pas d'orchestration.
 
-## 9. Prochaines étapes
+## 11. Prochaines étapes
 
 1. Remplacer les données simulées par de vraies données de départs et de connexion.
 2. Avec de vraies étiquettes, entraîner un modèle de risque et le comparer aux règles actuelles.
 3. Orchestrer le pipeline et lancer les tests à chaque modification (intégration continue).
 4. Brancher Superset sur la couche sémantique, pour une seule définition des métriques.
-
